@@ -46,21 +46,43 @@ ShowPokedexMenu:
 	jp ReloadMapData
 
 .goToSideMenu
+	ld c, 0 ; the side menu starts on DATA
+.handleSideMenu
 	call HandlePokedexSideMenu
 	dec b
 	jr z, .exitPokedex ; if the player chose Quit
 	dec b
 	jr z, .doPokemonListMenu ; if pokemon not seen or player pressed B button
 	dec b
-	jr z, .loop
+	jr z, .reopenSideMenuOnMove ; if the player pressed B in the move list
 	jp .setUpGraphics ; if pokemon data or area was shown
 
+.reopenSideMenuOnMove
+	; the move list cleared the screen, so draw the pokedex again before reopening the side menu
+	callfar LoadPokedexTilePatterns
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call Pokedex_DrawInterface
+	call Pokedex_PlacePokemonList
+	ld hl, wTopMenuItemY
+	ld a, 3
+	ld [hli], a ; top menu item Y
+	xor a
+	ld [hl], a ; top menu item X
+	call PlaceMenuCursor ; put the list cursor back on the selected pokemon
+	call GBPalNormal
+	ld c, 3 ; the side menu starts on MOVE
+	jr .handleSideMenu
+
 ; handles the menu on the lower right in the pokedex screen
+; INPUT:
+; c = menu item the side menu starts on
 ; OUTPUT:
 ; b = reason for exiting menu
 ; 00: showed pokemon data or area
 ; 01: the player chose Quit
 ; 02: the pokemon has not been seen yet or the player pressed the B button
+; 03: the player pressed the B button in the move list
 HandlePokedexSideMenu:
 	call PlaceUnfilledArrowMenuCursor
 	ld a, [wCurrentMenuItem]
@@ -78,7 +100,9 @@ HandlePokedexSideMenu:
 	ld a, [wDexMaxSeenMon]
 	push af ; this doesn't need to be preserved
 	ld hl, wPokedexSeen
+	push bc ; IsPokemonBitSet overwrites c
 	call IsPokemonBitSet
+	pop bc
 	ld b, 2
 	jr z, .exitSideMenu
 	call PokedexToIndex
@@ -87,7 +111,7 @@ HandlePokedexSideMenu:
 	ld [hli], a ; top menu item Y
 	ld a, 15
 	ld [hli], a ; top menu item X
-	xor a
+	ld a, c
 	ld [hli], a ; current menu item ID
 	inc hl
 	ld a, 4
@@ -174,6 +198,10 @@ ENDC
 	ld [wMoveListCounter], a
 	call ShowPokedexDataInternal
 	ld b, 0
+	ldh a, [hJoyHeld]
+	and B_BUTTON
+	jr z, .exitSideMenu
+	ld b, 3 ; the player pressed B in the move list
 	jr .exitSideMenu
 	; call Pokedex_PrintMovesText
 	; ret
@@ -480,11 +508,15 @@ ShowPokedexDataInternal:
 	ld [wd11e], a
 	call DrawDexEntryOnScreen
 	call c, Pokedex_PrintMovesText
+	ldh a, [hJoyHeld]
+	and B_BUTTON
+	jr nz, .leaveDexEntry ; B backed out of the move list, so don't wait for another press
 .waitForButtonPress
 	call JoypadLowSensitivity
 	ldh a, [hJoy5]
 	and A_BUTTON | B_BUTTON
 	jr z, .waitForButtonPress
+.leaveDexEntry
 	pop af
 	ldh [hTileAnimations], a
 	call GBPalWhiteOut
@@ -811,12 +843,18 @@ Pokedex_PrintMovesText:
 	call ClearScreenArea
 	pop bc
 	pop de
+	ldh a, [hJoyHeld]
+	and B_BUTTON
+	ret nz ; the player pressed B to back out of the move list
 	jp .PrintLevelUpMovesLoop
 .done
 	call NewPageButtonPressCheck
 	hlcoord 1, 10
 	lb bc, 7, 18
 	call ClearScreenArea
+	ldh a, [hJoyHeld]
+	and B_BUTTON
+	ret nz ; the player pressed B to back out of the move list
 
 .tmMoveset
 	farcall GetTMMoves
@@ -897,6 +935,9 @@ Pokedex_PrintMovesText:
 	lb bc, 7, 18
 	call ClearScreenArea
 	pop de
+	ldh a, [hJoyHeld]
+	and B_BUTTON
+	ret nz ; the player pressed B to back out of the move list
 	jp .PrintTMMovesLoop
 .done2
 	ret
