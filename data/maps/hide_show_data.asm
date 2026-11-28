@@ -602,8 +602,5 @@ BrunosRoomHS:
 AgathasRoomHS:
 	db AGATHAS_ROOM, AGATHASROOM_AGATHA, SHOW
 	db AGATHAS_ROOM, AGATHASROOM_AGATHA_REMATCH, HIDE
-BluesHouseHSCopy: ; unreferenced compatibility entries
-	db BLUES_HOUSE, BLUESHOUSE_DAISY1,   SHOW
-	db BLUES_HOUSE, BLUESHOUSE_DAISY2,   HIDE
 	db $FF, $01, SHOW ; end
 	assert_table_length NUM_HS_OBJECTS + 1

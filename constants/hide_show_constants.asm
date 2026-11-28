@@ -264,5 +264,7 @@ DEF SHOW EQU $15
 	const HS_AGATHASROOM_AGATHA_REMATCH
 DEF HS_FUCHSIACITY_KABUTO EQU HS_DAISY_SITTING_COPY
 DEF HS_FUCHSIACITY_OMANYTE EQU HS_DAISY_WALKING_COPY
-	const_skip 2
 DEF NUM_HS_OBJECTS EQU const_value
+; wMissableObjectFlags is 32 bytes (256 bits) and all indices are 8-bit,
+; so the game can never support more than 256 missable objects.
+ASSERT NUM_HS_OBJECTS <= 256, "Too many missable objects: flags are limited to 256 (wMissableObjectFlags)"
