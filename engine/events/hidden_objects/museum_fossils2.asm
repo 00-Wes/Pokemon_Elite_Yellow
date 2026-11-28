@@ -11,6 +11,10 @@ DisplayMonFrontSpriteInBox:
 	ld [wTextBoxID], a
 	call DisplayTextBoxID
 	call UpdateSprites
+; PrepareOAMData now runs at the end of DelayFrame instead of in the VBlank
+; handler, so force a frame here to apply the hidden player/NPC sprites to OAM
+; before the pop-up window is shown (the button-wait loop below never delays).
+	call DelayFrame
 	ld a, [wcf91]
 	ld [wd0b5], a
 	call GetMonHeader

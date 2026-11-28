@@ -486,7 +486,8 @@ ArcanineEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 18, EMBER
+	db 11, EMBER
+	db 18, ROAR
 	db 23, LEER
 	db 30, TAKE_DOWN
 	db 45, FLAMETHROWER
@@ -663,7 +664,8 @@ GrowlitheEvosMoves:
 	db EVOLVE_ITEM, FIRE_STONE, 1, ARCANINE
 	db 0
 ; Learnset
-	db 18, EMBER
+	db 11, EMBER
+	db 18, ROAR
 	db 23, LEER
 	db 30, TAKE_DOWN
 	db 35, FLAMETHROWER
@@ -1346,30 +1348,32 @@ KabutoEvosMoves:
 	db EVOLVE_LEVEL, 40, KABUTOPS
 	db 0
 ; Learnset
-	db 11, LEER	
-	db 15, WATER_GUN
+	db  9, LEER
+	db 11, ROCK_THROW
+	db 14, WATER_GUN
 	db 19, ABSORB
-	db 25, ROCK_THROW
-	db 35, MEGA_DRAIN
-	db 39, SLASH
+	db 24, SHARPEN
+	db 29, MEGA_DRAIN
+	db 33, SLASH
+	db 37, ROCK_SLIDE
 	db 43, SWORDS_DANCE
-	db 46, ROCK_SLIDE
-	db 53, HYDRO_PUMP
+	db 49, HYDRO_PUMP
 	db 0
 
 KabutopsEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 11, LEER	
-	db 15, WATER_GUN
+	db  9, LEER
+	db 11, ROCK_THROW
+	db 14, WATER_GUN
 	db 19, ABSORB
-	db 25, ROCK_THROW
-	db 35, MEGA_DRAIN
-	db 39, SLASH
+	db 24, SHARPEN
+	db 29, MEGA_DRAIN
+	db 33, SLASH
+	db 37, ROCK_SLIDE
 	db 43, SWORDS_DANCE
-	db 46, ROCK_SLIDE
-	db 53, HYDRO_PUMP
+	db 49, HYDRO_PUMP
 	db 0
 
 HorseaEvosMoves:
