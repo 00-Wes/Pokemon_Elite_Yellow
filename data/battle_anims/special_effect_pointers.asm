@@ -44,4 +44,6 @@ SpecialEffectPointers:
 	special_effect SE_SHAKE_BACK_AND_FORTH,      AnimationShakeBackAndForth       ; $DA
 	special_effect SE_SUBSTITUTE_MON,            AnimationSubstitute              ; $D9
 	special_effect SE_WAVY_SCREEN,               AnimationWavyScreen              ; $D8
+	special_effect SE_LOAD_GLARE_TILES,          AnimationLoadGlareTiles          ; $C0
+	special_effect SE_GLARE_FADE_TO_BLACK,       AnimationGlareFadeToBlack        ; $C1
 	db -1 ; end

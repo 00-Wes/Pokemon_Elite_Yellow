@@ -86,6 +86,7 @@ SubanimationPointers:
 	dw Subanim_0SafariRock
 	dw Subanim_0SafariBait
 	dw Subanim_0StarHigh
+	dw Subanim_2Glare
 	assert_table_length NUM_SUBANIMS
 
 ; format:
@@ -954,3 +955,7 @@ Subanim_0SafariBait:
 	db FRAMEBLOCK_79, BASECOORD_0E, FRAMEBLOCKMODE_00
 	db FRAMEBLOCK_79, BASECOORD_A9, FRAMEBLOCKMODE_00
 	db FRAMEBLOCK_79, BASECOORD_34, FRAMEBLOCKMODE_00
+
+Subanim_2Glare:
+	subanim SUBANIMTYPE_ENEMY, 1
+	db FRAMEBLOCK_7A, BASECOORD_B1, FRAMEBLOCKMODE_00

@@ -411,6 +411,79 @@ MoveAnimationTiles2:
 MoveAnimationTiles1:
 	INCBIN "gfx/battle/move_anim_1.2bpp"
 
+GlareAnimationTiles:
+	INCBIN "gfx/battle/glare_animation.2bpp"
+
+; loads the glare tiles after the tileset, at the tile IDs used by FrameBlock7a
+AnimationLoadGlareTiles:
+	ld de, GlareAnimationTiles
+	ld hl, vSprites tile $71
+	ld b, BANK(GlareAnimationTiles)
+	ld c, 12
+	jp CopyVideoData
+
+; fades the screen to black over a few steps
+AnimationGlareFadeToBlack:
+	ldh a, [hGBC]
+	and a
+	jr z, .dmg
+; on GBC the colors come from the battle's base palettes, so halve the colors themselves
+	farcall _UpdateGBCPal_BGP
+	call HalveBGPPalsBuffer
+	call .gbcFadeStep
+	call HalveBGPPalsBuffer
+	call .gbcFadeStep
+	lb bc, $ff, $ff ; sets the colors for all black, so the reset will reload the palette
+	call SetAnimationBGPalette
+	call ClearBGPPalsBuffer
+	jp .gbcFadeStep
+.gbcFadeStep
+	farcall TransferBGPPals
+	ld c, 6
+	jp DelayFrames
+.dmg
+	lb bc, $f9, $f9 ; each shade goes up by 1
+	call .dmgFadeStep
+	lb bc, $fe, $fe ; each shade goes up by 2
+	call .dmgFadeStep
+	lb bc, $ff, $ff ; all black
+.dmgFadeStep
+	call SetAnimationBGPalette
+	ld c, 6
+	jp DelayFrames
+
+; halves each BGR555 color in wBGPPalsBuffer, masking the bits that would bleed between channels
+HalveBGPPalsBuffer:
+	ld hl, wBGPPalsBuffer
+	ld b, NUM_ACTIVE_PALS * PALETTE_SIZE / 2
+.loop
+	ld a, [hli] ; low byte
+	ld c, a
+	ld a, [hl] ; high byte
+	srl a ; carry gets bit 0 of the high byte
+	ld d, a
+	ld a, c
+	rr a
+	and $ef
+	dec hl
+	ld [hli], a
+	ld a, d
+	and $3d
+	ld [hli], a
+	dec b
+	jr nz, .loop
+	ret
+
+ClearBGPPalsBuffer:
+	ld hl, wBGPPalsBuffer
+	ld b, NUM_ACTIVE_PALS * PALETTE_SIZE
+	xor a
+.loop
+	ld [hli], a
+	dec b
+	jr nz, .loop
+	ret
+
 MoveAnimation:
 	push hl
 	push de

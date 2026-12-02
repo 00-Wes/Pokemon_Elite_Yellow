@@ -80,4 +80,5 @@ DEF SET_PAL_DEFAULT EQU $ff
 	const PAL_BLACK2
 	const PAL_MEWMON2
 	const PAL_MEWMON3
+	const PAL_GLARE
 DEF NUM_SGB_PALS EQU const_value

@@ -987,9 +987,9 @@ HiJumpKickAnim:
 	db -1 ; end
 
 GlareAnim:
-	battle_anim LEECH_SEED, SE_DARK_SCREEN_PALETTE
-	battle_anim GLARE, SE_DARK_SCREEN_FLASH
-	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	battle_anim NO_MOVE, SE_LOAD_GLARE_TILES
+	battle_anim NO_MOVE, SE_GLARE_FADE_TO_BLACK
+	battle_anim SCREECH, SUBANIM_2_GLARE, 2, 40
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 

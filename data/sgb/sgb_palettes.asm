@@ -44,6 +44,7 @@ SuperPalettes:
 	RGB 31,29,31, 31,29,31, 02,03,03, 03,02,02 ; PAL_BLACK2 ; default move animation palette
 	RGB 31,29,31, 30,22,17, 16,14,19, 03,02,02 ; PAL_MEWMON2
 	RGB 31,29,31, 24,20,30, 11,20,30, 03,02,02 ; PAL_MEWMON3
+	RGB 31,29,31, 31,00,00, 31,29,31, 03,02,02 ; PAL_GLARE
 	assert_table_length NUM_SGB_PALS
 
 GBCBasePalettes:
@@ -92,4 +93,5 @@ GBCBasePalettes:
 	RGB 31,31,31, 31,31,31, 03,03,03, 03,03,03 ; PAL_BLACK2 ; default move animation palette
 	RGB 31,31,31, 31,17,11, 11,05,14, 03,03,03 ; PAL_MEWMON2
 	RGB 31,29,31, 24,20,30, 11,20,30, 03,02,02 ; PAL_MEWMON3
+	RGB 31,31,31, 31,00,00, 31,31,31, 03,03,03 ; PAL_GLARE
 	assert_table_length NUM_SGB_PALS
