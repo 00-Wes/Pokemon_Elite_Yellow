@@ -498,6 +498,9 @@ UpdateStat:
 	ld [hli], a
 	ldh a, [hProduct + 3]
 	ld [hl], a
+	ldh a, [hWhoseTurn]
+	and a
+	call z, ReapplyBadgeBoostHardMode ; hard mode only: restore this stat's badge boost
 	pop hl
 UpdateStatDone:
 	ld b, c
@@ -548,10 +551,14 @@ UpdateStatDone:
 	pop af
 	call nz, Bankswitch
 .applyBadgeBoostsAndStatusPenalties
+	ld a, [wDifficulty]
+	and a
+	jr nz, .doneBadgeBoosts ; hard mode: the affected stat's boost was already restored in UpdateStat
 	ldh a, [hWhoseTurn]
 	and a
 	call z, ApplyBadgeStatBoosts ; whenever the player uses a stat-up move, badge boosts get reapplied again to every stat,
 	                             ; even to those not affected by the stat-up move (will be boosted further)
+.doneBadgeBoosts
 	ld hl, MonsStatsRoseText
 	call PrintText
 
@@ -744,6 +751,9 @@ UpdateLoweredStat:
 	ld [hli], a
 	ldh a, [hProduct + 3]
 	ld [hl], a
+	ldh a, [hWhoseTurn]
+	and a
+	call nz, ReapplyBadgeBoostHardMode ; hard mode only: restore this stat's badge boost
 	pop de
 	pop hl
 UpdateLoweredStatDone:
@@ -765,10 +775,14 @@ UpdateLoweredStatDone:
 	jr nz, .ApplyBadgeBoostsAndStatusPenalties
 	call PlayCurrentMoveAnimation2
 .ApplyBadgeBoostsAndStatusPenalties
+	ld a, [wDifficulty]
+	and a
+	jr nz, .doneBadgeBoosts ; hard mode: the affected stat's boost was already restored in UpdateLoweredStat
 	ldh a, [hWhoseTurn]
 	and a
 	call nz, ApplyBadgeStatBoosts ; whenever the player uses a stat-down move, badge boosts get reapplied again to every stat,
 	                              ; even to those not affected by the stat-up move (will be boosted further)
+.doneBadgeBoosts
 	ld hl, MonsStatsFellText
 	call PrintText
 

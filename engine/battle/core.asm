@@ -6961,7 +6961,7 @@ ApplyBadgeStatBoosts:
 ; Volcano (bit 6) - special
 .loop
 	srl b
-	call c, .applyBoostToStat
+	call c, ApplyBadgeBoostToStat
 	inc hl
 	inc hl
 	srl b
@@ -6971,7 +6971,7 @@ ApplyBadgeStatBoosts:
 
 ; multiply stat at hl by 1.125
 ; cap stat at MAX_STAT_VALUE
-.applyBoostToStat
+ApplyBadgeBoostToStat:
 	ld a, [hli]
 	ld d, a
 	ld e, [hl]
@@ -6981,7 +6981,7 @@ ApplyBadgeStatBoosts:
 	rr e
     ld a, [wBattleMonSpecies] ; Check if the species is Pikachu
     cp PIKACHU
-    jr nz, .continue ; times by 1.25 if its Pikachu
+    jr z, .continue ; times by 1.25 if its Pikachu
 	srl d
 	rr e
 .continue
@@ -7000,6 +7000,42 @@ ApplyBadgeStatBoosts:
 	ld [hli], a
 	ld a, LOW(MAX_STAT_VALUE)
 	ld [hld], a
+	ret
+
+; Hard mode fix for the badge boost glitch.
+; After a stat mod change recalculates one of the player's battle stats from its
+; unmodified value, reapply the badge boost to that stat only, instead of
+; letting the vanilla code reapply boosts to all four stats (stacking them).
+; input: c = stat index (0 = atk, 1 = def, 2 = spd, 3 = spc)
+;        hl = pointer to the low byte of the recalculated battle stat
+; preserves bc and hl
+ReapplyBadgeBoostHardMode:
+	ld a, [wDifficulty]
+	and a
+	ret z ; normal mode keeps the vanilla behavior
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	ret z ; no badge boosts in link battles
+	push bc
+	ld b, c
+	inc b
+	ld a, [wObtainedBadges]
+; the boosting badges sit at even bit positions: Boulder (0), Thunder (2),
+; Soul (4), Volcano (6), so rotate this stat's badge bit down to bit 0
+.rotateLoop
+	dec b
+	jr z, .checkBadge
+	rrca
+	rrca
+	jr .rotateLoop
+.checkBadge
+	and $1
+	jr z, .done ; no boost without the badge
+	dec hl ; point to the stat's high byte
+	call ApplyBadgeBoostToStat
+	inc hl
+.done
+	pop bc
 	ret
 
 LoadHudAndHpBarAndStatusTilePatterns:
