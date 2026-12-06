@@ -32,15 +32,6 @@ _ViridianCityOldManLosingMyTouchText::
 	line "just a strong"
 	cont "#MON."
 	
-	para "Apparently, if"
-	line "you hold START"
-	cont "while pressing A"
-	cont "on STATS,"
-
-	para "You can check to"
-	line "see a #MON's"
-	cont "growth potential."
-
 	para "I've run out of"
 	line "# BALLs too."
 

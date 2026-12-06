@@ -317,9 +317,27 @@ TryWalking:
 
 ; update the walking animation parameters for a sprite that is currently walking
 UpdateSpriteInWalkingAnimation:
-; (no 60 FPS frame gate here: NPC slots are now updated on alternating frames
-; by _UpdateSprites, which provides the 30 Hz cadence)
+	ld a, [wCurMap]
+	cp OAKS_LAB
+	jr nz, .animate
+	ld a, [wd730]
+	bit 0, a
+	jr z, .animate
+	ldh a, [hCurrentSpriteOffset]
+	cp OAKSLAB_RIVAL * SPRITESTATEDATA1_LENGTH
+	jr z, .checkAnimationPhase
+	cp OAKSLAB_OAK1 * SPRITESTATEDATA1_LENGTH
+	jr z, .checkAnimationPhase
+	cp OAKSLAB_OAK2 * SPRITESTATEDATA1_LENGTH
+	jr nz, .animate
+.checkAnimationPhase
+	ldh a, [hOverworld60FPSPhase]
+	and a
+	jr z, .move
+.animate
 	call Func_5274
+.move
+	ld h, HIGH(wSpriteStateData1)
 	ldh a, [hCurrentSpriteOffset]
 	add $3
 	ld l, a
@@ -818,6 +836,13 @@ DoScriptedNPCMovement:
 	ret
 .move
 	ld b, a
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	jr nz, .moveSprite
+	ld a, b
+	sra a
+	ld b, a
+.moveSprite
 	ld a, [hl]
 	add b
 	ld [hl], a
@@ -826,12 +851,35 @@ DoScriptedNPCMovement:
 	ld l, a
 	ld a, c
 	ld [hl], a ; facing direction
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	jr nz, .animate
+	; The scripted route bypasses UpdateNPCSprite's grass-priority refresh.
+	call GetTileSpriteStandsOn
+	ld bc, -SCREEN_WIDTH
+	add hl, bc
+	inc hl
+	ld a, [wGrassTile]
+	cp [hl]
+	ld c, 0
+	jr nz, .setGrassPriority
+	ld c, OAM_BEHIND_BG
+.setGrassPriority
+	ld h, HIGH(wSpriteStateData2)
+	ldh a, [hCurrentSpriteOffset]
+	add SPRITESTATEDATA2_GRASSPRIORITY
+	ld l, a
+	ld [hl], c
+	ldh a, [hOverworld60FPSPhase]
+	and a
+	jr z, .advanceStep
+.animate
 	call AnimScriptedNPCMovement
+.advanceStep
 	ld hl, wScriptedNPCWalkCounter
 	dec [hl]
 	ret nz
-	ld a, 8 ; vanilla count, paired with the 2px scripted step above
-	ld [wScriptedNPCWalkCounter], a
+	call SetScriptedNPCWalkCounter
 	ld hl, wNPCMovementDirections2Index
 	inc [hl]
 	ret
@@ -839,9 +887,25 @@ DoScriptedNPCMovement:
 InitScriptedNPCMovement:
 	xor a
 	ld [wNPCMovementDirections2Index], a
-	ld a, 8 ; vanilla count, paired with the 2px scripted step
-	ld [wScriptedNPCWalkCounter], a
+	call SetScriptedNPCWalkCounter
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	jr nz, .animate
+	ldh a, [hOverworld60FPSPhase]
+	and a
+	ret z
+.animate
 	jp AnimScriptedNPCMovement
+
+SetScriptedNPCWalkCounter:
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	ld a, 8
+	jr nz, .setCounter
+	ld a, 16
+.setCounter
+	ld [wScriptedNPCWalkCounter], a
+	ret
 
 GetSpriteScreenYPointer:
 	ld a, SPRITESTATEDATA1_YPIXELS

@@ -807,6 +807,10 @@ OaksLabRivalExclamationScript:
 
 OaksLabOak1Text:
 	text_asm
+	CheckEvent EVENT_OAK_GOT_PARCEL
+	jp z, .before_pokedex
+	CheckEvent EVENT_GOT_POKEDEX
+	jp z, .before_pokedex
 	CheckEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	jr nz, .already_got_poke_balls
 	ld hl, wPokedexOwned
@@ -853,12 +857,11 @@ OaksLabOak1Text:
 	jr nc, .come_see_me_sometimes
 	CheckEvent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
 	jr nz, .give_poke_balls
-	CheckEvent EVENT_GOT_POKEDEX
-	jr nz, .mon_around_the_world
-	CheckEventReuseA EVENT_BATTLED_RIVAL_IN_OAKS_LAB
+	jr .mon_around_the_world
+.before_pokedex
+	CheckEvent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
 	jr nz, .check_got_parcel
-	ld a, [wd72e]
-	bit 3, a
+	CheckEvent EVENT_GOT_STARTER
 	jr nz, .already_got_pokemon
 	ld hl, .GoAheadItsYours
 	call PrintText

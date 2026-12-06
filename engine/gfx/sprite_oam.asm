@@ -33,6 +33,10 @@ PrepareOAMData::
 .updateEnabled
 	xor a
 	ldh [hOAMBufferOffset], a
+	call .oakInFrontOfPlayer
+	ld a, 0
+	jr nc, .spriteLoop
+	ld a, SPRITESTATEDATA1_LENGTH
 
 .spriteLoop
 	ldh [hSpriteOffset2], a
@@ -150,6 +154,18 @@ PrepareOAMData::
 	ldh [hOAMBufferOffset], a
 .nextSprite
 	ldh a, [hSpriteOffset2]
+	cp 2 * SPRITESTATEDATA1_LENGTH
+	jr nc, .nextSpriteNormally
+	call .oakInFrontOfPlayer
+	jr nc, .nextSpriteNormally
+	ldh a, [hSpriteOffset2]
+	and a
+	ld a, 2 * SPRITESTATEDATA1_LENGTH
+	jp z, .spriteLoop
+	xor a
+	jp .spriteLoop
+.nextSpriteNormally
+	ldh a, [hSpriteOffset2]
 	add $10
 	cp LOW($100)
 	jp nz, .spriteLoop
@@ -179,6 +195,27 @@ PrepareOAMData::
 	add hl, de
 	cp l
 	jr nz, .clearLoop
+	ret
+
+.oakInFrontOfPlayer
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	jr nz, .oakNotInFront
+	ld a, [wd730]
+	bit 7, a
+	jr z, .oakNotInFront
+	ld a, [wSpritePlayerStateData1YPixels]
+	add 4
+	ld b, a
+	ld a, [wSprite01StateData1YPixels]
+	add 4
+	cp b
+	jr c, .oakNotInFront
+	jr z, .oakNotInFront
+	scf
+	ret
+.oakNotInFront
+	and a
 	ret
 
 GetSpriteScreenXY:
