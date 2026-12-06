@@ -251,7 +251,9 @@ DisplayNamingScreen:
 .pressedB ; cancel nicknaming and close the naming screen
 	ld a, "@"
 	ld [wStringBuffer], a
-	jp .pressedStart
+	ld a, NAMING_SCREEN_CANCELLED
+	ld [wNamingScreenSubmitName], a
+	ret
 .pressedRight
 	ld a, [wCurrentMenuItem]
 	cp $6

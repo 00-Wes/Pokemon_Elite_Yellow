@@ -1,5 +1,6 @@
 ChoosePlayerName:
 	call OakSpeechSlidePicRight
+.nameMenu
 	ld a, [wPlayerGender] ; load gender
 	and a
 	jr nz, .AreGirl ; Skip to girl names if you are a girl instead
@@ -25,13 +26,21 @@ ChoosePlayerName:
 	call OakSpeechSlidePicLeft
 	jr .done ; End of new Girl Names routine
 .customName
+	call SaveScreenTilesToBuffer1
+.enterCustomName
 	ld hl, wPlayerName
 	xor a ; NAME_PLAYER_SCREEN
 	ld [wNamingScreenType], a
 	call DisplayNamingScreen
+	ld a, [wNamingScreenSubmitName]
+	cp NAMING_SCREEN_CANCELLED
+	jr z, .restorePic
 	ld a, [wStringBuffer]
 	cp "@"
-	jr z, .customName
+	jr z, .enterCustomName
+.restorePic
+	ld a, [wNamingScreenSubmitName]
+	push af
 	call ClearScreen
 	call Delay3
 	ld de, RedPicFront
@@ -43,6 +52,11 @@ ChoosePlayerName:
 	ld b, BANK(GreenPicFront)
 .AreBoy3
 	call IntroDisplayPicCenteredOrUpperRight
+	pop af
+	cp NAMING_SCREEN_CANCELLED
+	jr nz, .done
+	call LoadScreenTilesFromBuffer1
+	jp .nameMenu
 .done
 	ld hl, YourNameIsText
 	jp PrintText
@@ -53,6 +67,7 @@ YourNameIsText:
 
 ChooseRivalName:
 	call OakSpeechSlidePicRight
+.nameMenu
 	ld de, DefaultNamesRival
 	call DisplayIntroNameTextBox
 	ld a, [wCurrentMenuItem]
@@ -64,18 +79,31 @@ ChooseRivalName:
 	call OakSpeechSlidePicLeft
 	jr .done
 .customName
+	call SaveScreenTilesToBuffer1
+.enterCustomName
 	ld hl, wRivalName
 	ld a, NAME_RIVAL_SCREEN
 	ld [wNamingScreenType], a
 	call DisplayNamingScreen
+	ld a, [wNamingScreenSubmitName]
+	cp NAMING_SCREEN_CANCELLED
+	jr z, .restorePic
 	ld a, [wStringBuffer]
 	cp "@"
-	jr z, .customName
+	jr z, .enterCustomName
+.restorePic
+	ld a, [wNamingScreenSubmitName]
+	push af
 	call ClearScreen
 	call Delay3
 	ld de, Rival1Pic
 	ld b, $13
 	call IntroDisplayPicCenteredOrUpperRight
+	pop af
+	cp NAMING_SCREEN_CANCELLED
+	jr nz, .done
+	call LoadScreenTilesFromBuffer1
+	jr .nameMenu
 .done
 	ld hl, HisNameIsText
 	jp PrintText

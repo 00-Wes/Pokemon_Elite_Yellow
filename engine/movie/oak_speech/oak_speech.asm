@@ -56,60 +56,51 @@ OakSpeech:
 	call PlayMusic
 	call ClearScreen
 	call LoadTextBoxTilePatterns
-	call PrepareOakSpeech
-	predef InitPlayerData2
-	ld a, LOW(MapSongBanks)
-	ld [wMapSongsPointer], a
-	ld a, HIGH(MapSongBanks)
-	ld [wMapSongsPointer + 1], a
-	ld hl, wNumBoxItems
-	ld a, POTION
-	ld [wcf91], a
-	ld a, 1
-	ld [wItemQuantity], a
-	call AddItemToInventory
-	ld a, [wDefaultMap]
-	ld [wDestinationMap], a
-	call PrepareForSpecialWarp
-	xor a
-	ldh [hTileAnimations], a
 	ld a, [wd732]
 	bit BIT_DEBUG_MODE, a
-	jp nz, .skipSpeech
-.MenuCursorLoop ; difficulty menu
+	jr z, .chooseDifficulty
+	call InitializeOakSpeechData
+	jp .skipSpeech
+.chooseDifficulty
+	ld a, [wDifficulty]
+	push af
+.MenuCursorLoop
 	ld hl, DifficultyText
-  	call PrintText
-  	call DifficultyChoice
+	call PrintText
+	call DifficultyChoice
+	ldh a, [hJoy5]
+	bit BIT_B_BUTTON, a
+	jp nz, .cancel
 	ld a, [wCurrentMenuItem]
 	ld [wDifficulty], a
-	cp 0 ; normal
-	jr z, .SelectedNormalMode
-	cp 1 ; hard
-	jr z, .SelectedHardMode
-	; space for more game modes down the line
-.SelectedNormalMode
-	ld hl, NormalModeText
-	call PrintText
-	jp .YesNoNormalHard
-.SelectedHardMode
+	and a
+	jr z, .GenderMenu
 	ld hl, HardModeText
 	call PrintText
-.YesNoNormalHard ; Give the player a brief description of each game mode and make sure that's what they want
-  	call YesNoNormalHardChoice
-	ld a, [wCurrentMenuItem]
-	cp 0
-	jr z, .doneLoop
-	jp .MenuCursorLoop ; If player says no, back to difficulty selection
-.doneLoop
-   	call ClearScreen ; clear the screen before resuming normal intro
+	ld hl, HardModeText2
+	call PrintText
 
-	; Gender Menu
-	ld hl, BoyGirlText  ; added to the same file as the other oak text
-	call PrintText     ; show this text
-	call BoyGirlChoice ; added routine at the end of this file
+.GenderMenu
+	call ClearScreen
+	ld hl, BoyGirlText
+	call PrintText
+	call BoyGirlChoice
+	ldh a, [hJoy5]
+	bit BIT_B_BUTTON, a
+	jr nz, .MenuCursorLoop
 	ld a, [wCurrentMenuItem]
-	ld [wPlayerGender], a ; store player's gender. 00 for boy, 01 for girl
-	call ClearScreen ; clear the screen before resuming normal intro
+	ld [wPlayerGender], a
+	pop af ; discard the previous difficulty
+	ld a, [wDifficulty]
+	push af
+	ld a, [wPlayerGender]
+	push af
+	call InitializeOakSpeechData
+	pop af
+	ld [wPlayerGender], a
+	pop af
+	ld [wDifficulty], a
+	call ClearScreen
 
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
@@ -226,6 +217,33 @@ OakSpeech:
 	call DelayFrames
 	call GBFadeOutToWhite
 	call ClearScreen ; rip more tail-end optimizations
+	and a
+	ret
+
+.cancel
+	pop af
+	ld [wDifficulty], a
+	scf
+	ret
+
+InitializeOakSpeechData:
+	call PrepareOakSpeech
+	predef InitPlayerData2
+	ld a, LOW(MapSongBanks)
+	ld [wMapSongsPointer], a
+	ld a, HIGH(MapSongBanks)
+	ld [wMapSongsPointer + 1], a
+	ld hl, wNumBoxItems
+	ld a, POTION
+	ld [wcf91], a
+	ld a, 1
+	ld [wItemQuantity], a
+	call AddItemToInventory
+	ld a, [wDefaultMap]
+	ld [wDestinationMap], a
+	call PrepareForSpecialWarp
+	xor a
+	ldh [hTileAnimations], a
 	ret
 
 OakSpeechText1:
@@ -245,17 +263,14 @@ IntroduceRivalText:
 OakSpeechText3:
 	text_far _OakSpeechText3
 	text_end
-NormalModeText:
-	text_far _NormalModeText
-	text_end
 HardModeText:
 	text_far _HardModeText
 	text_end
+HardModeText2:
+	text_far _HardModeText2
+	text_end
 DifficultyText:
 	text_far _DifficultyText
-	text_end
-YesNoNormalHardText:
-	text_far _AreYouSureText
 	text_end
 BoyGirlText:
     text_far _BoyGirlText
@@ -342,25 +357,6 @@ InitDifficultyTextBoxParameters::
 	ret
 	
 DisplayDifficultyChoice::
-	ld a, $14
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	jp LoadScreenTilesFromBuffer1
-
-; display yes/no choice
-YesNoNormalHardChoice::
-	call SaveScreenTilesToBuffer1
-	call InitYesNoNormalHardTextBoxParameters
-	jr DisplayYesNoNormalHardChoice
-
-InitYesNoNormalHardTextBoxParameters::
-  	ld a, $0 ; loads the value for the difficulty menu
-	ld [wTwoOptionMenuID], a
-	coord hl, 7, 5
-	ld bc, $608 ; Cursor Pos
-	ret
-	
-DisplayYesNoNormalHardChoice::
 	ld a, $14
 	ld [wTextBoxID], a
 	call DisplayTextBoxID

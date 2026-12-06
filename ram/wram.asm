@@ -1115,7 +1115,7 @@ wEvoCancelled:: db
 
 NEXTU
 wNamingScreenNameLength:: db
-; non-zero when the player has chosen to submit the name
+; 0 = editing, 1 = submitted, NAMING_SCREEN_CANCELLED = cancelled
 wNamingScreenSubmitName:: db
 ; 0 = upper case
 ; 1 = lower case

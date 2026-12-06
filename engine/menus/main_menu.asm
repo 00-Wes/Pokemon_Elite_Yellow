@@ -6,11 +6,11 @@ MainMenu:
 	inc a
 	ld [wSaveFileStatus], a
 	call CheckForPlayerNameInSRAM
-	jr nc, .mainMenuLoop
+	jr nc, MainMenuLoop
 
 	predef LoadSAV
 
-.mainMenuLoop
+MainMenuLoop:
 	ld c, 20
 	call DelayFrames
 	xor a ; LINK_STATE_NONE
@@ -85,7 +85,7 @@ MainMenu:
 	call DisplayOptionMenu
 	ld a, 1
 	ld [wOptionsInitialized], a
-	jp .mainMenuLoop
+	jp MainMenuLoop
 .choseContinue
 	call DisplayContinueGameInfo
 	ld hl, wCurrentMapScriptFlags
@@ -100,7 +100,7 @@ MainMenu:
 	bit BIT_A_BUTTON, a
 	jr nz, .pressedA
 	bit BIT_B_BUTTON, a
-	jp nz, .mainMenuLoop ; pressed B
+	jp nz, MainMenuLoop ; pressed B
 	jr .inputLoop
 .pressedA
 	call GBPalWhiteOutWithDelay3
@@ -142,6 +142,8 @@ NotEnoughMemoryText:
 	text_end
 
 StartNewGame:
+	ld a, [wd732]
+	push af
 	ld hl, wd732
 	; Ensure debug mode is not used when
 	; starting a regular new game.
@@ -149,9 +151,22 @@ StartNewGame:
 	; both debug and non-debug builds, and is
 	; only reset here by the main menu.
 	res BIT_DEBUG_MODE, [hl]
-	; fallthrough
+	call OakSpeech
+	jr nc, .startGame
+	pop af
+	ld [wd732], a
+	call StopAllMusic
+	ld a, BANK(Music_TitleScreen)
+	ld c, a
+	ld a, MUSIC_TITLE_SCREEN
+	call PlayMusic
+	jp MainMenuLoop
+.startGame
+	pop af
+	jr EnterNewGame
 StartNewGameDebug:
 	call OakSpeech
+EnterNewGame:
 	ld a, $8
 	ld [wPlayerMovingDirection], a
 	ld c, 20

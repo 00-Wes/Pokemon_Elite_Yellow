@@ -452,20 +452,15 @@ _OakSpeechText1::
 	cont "the #MON PROF!"
 	prompt
 
-_NormalModeText::
-	text "Are you sure?"
-
-	para "Classic #MON"
-	line "rules."
-	done
-
 _HardModeText::
-	text "Are you sure?"
-	
-	para "Set mode, no"
-	line "items in battle,"
-	cont "gym level caps."
-	done
+	text "Set mode, no items"
+	line "in trainer fights"
+	prompt
+
+_HardModeText2::
+	text "Gym caps, no badge"
+	line "boost glitch."
+	prompt
 
 _OakSpeechText2A::
 	text "This world is"
