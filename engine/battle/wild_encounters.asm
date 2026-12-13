@@ -23,7 +23,7 @@ TryDoWildEncounter:
 	and a
 	jr z, .next
 	dec a
-	jr z, .lastRepelStep
+	jp z, .lastRepelStep
 	ld [wRepelRemainingSteps], a
 .next
 ; determine if wild pokemon can appear in the half-block we're standing in
@@ -44,10 +44,10 @@ TryDoWildEncounter:
 ; ...as long as it's not Viridian Forest or Safari Zone.
 	ld a, [wCurMap]
 	cp FIRST_INDOOR_MAP ; is this an indoor map?
-	jr c, .CantEncounter2
+	jp c, .CantEncounter2
 	ld a, [wCurMapTileset]
 	cp FOREST ; Viridian Forest/Safari Zone
-	jr z, .CantEncounter2
+	jp z, .CantEncounter2
 	ld a, [wGrassRate]
 .CanEncounter
 ; compare encounter chance with a random number to determine if there will be an encounter
@@ -73,6 +73,29 @@ TryDoWildEncounter:
 	jr nz, .gotWildEncounterType ; else, it's treated as a grass tile by default
 	ld hl, wWaterMons
 .gotWildEncounterType
+	ld a, [wMissingNoCoastState]
+	cp 3
+	jr z, .coastEncounter
+; The shore can still select the Old Man's stale grass data after activation ends.
+	lda_coord 8, 9
+	cp $14
+	jr z, .ordinaryWildEncounter
+	ld a, [wGrassRate]
+	and a
+	jr nz, .ordinaryWildEncounter
+	ld a, [wCurMap]
+	cp ROUTE_20
+	jr nz, .ordinaryWildEncounter
+	push bc
+	push hl
+	callfar CheckMissingNoTutorialResidue
+	pop hl
+	pop bc
+	jr nc, .ordinaryWildEncounter
+.coastEncounter
+	callfar SelectMissingNoCoastEncounter
+	jr .checkRepel
+.ordinaryWildEncounter
 	ld b, 0
 	add hl, bc
 	ld a, [hli]
@@ -80,6 +103,7 @@ TryDoWildEncounter:
 	ld a, [hl]
 	ld [wcf91], a
 	ld [wEnemyMonSpecies2], a
+.checkRepel
 	ld a, [wRepelRemainingSteps]
 	and a
 	jr z, .willEncounter

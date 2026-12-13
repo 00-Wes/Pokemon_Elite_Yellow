@@ -75,7 +75,8 @@ wTempoModifier:: db
 
 wc0f3:: dw
 
-	ds 11
+wMissingNoCoastState:: db
+	ds 10
 
 
 SECTION "Sprite State Data", WRAM0

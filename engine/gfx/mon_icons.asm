@@ -116,6 +116,11 @@ LoadMonPartySpriteGfx: ; nickname screen, etc
 	call DisableLCD
 	ld a, [wcf91] ; contains mon id
 	ld [wd11e], a
+	cp MISSINGNO
+	jr nz, .normalSpecies
+	ld a, ICON_MISSINGNO
+	jr .gotIcon
+.normalSpecies
 	push de
 	predef IndexToPokedex
 	pop de
@@ -127,6 +132,7 @@ LoadMonPartySpriteGfx: ; nickname screen, etc
 	add hl, de
 
 	ld a, [hl] ; read the icon id
+.gotIcon
 	ld [wd11e], a
 	cp $80                      ; Compare the icon ID with $80
     jr c, .useMonIcons1          ; If the icon ID is < $80, use MonIcons
@@ -176,6 +182,11 @@ LoadMonPartySpriteGfxWithLCDDisabled: ; party menu
 	ld a, [hli] ; contains mon id
 	push hl
 	ld [wd11e], a
+	cp MISSINGNO
+	jr nz, .normalSpecies
+	ld a, ICON_MISSINGNO
+	jr .gotIcon
+.normalSpecies
 	push de
 	predef IndexToPokedex
 	pop de
@@ -187,6 +198,7 @@ LoadMonPartySpriteGfxWithLCDDisabled: ; party menu
 	add hl, de
 	
 	ld a, [hl] ; read the icon id
+.gotIcon
 	ld [wd11e], a
 
 	cp $80                      ; Compare the icon ID with $80

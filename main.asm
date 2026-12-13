@@ -443,3 +443,7 @@ INCLUDE "engine/gfx/set_attack_animation_palette.asm"
 INCLUDE "engine/pokemon/status_screen_toggle.asm"
 INCLUDE "engine/items/ball_use_checks.asm"
 INCLUDE "engine/overworld/movement_speed.asm"
+
+SECTION "MissingNo Code", ROMX, BANK[$12]
+
+INCLUDE "engine/overworld/missingno.asm"

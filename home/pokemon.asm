@@ -86,6 +86,9 @@ LoadFlippedFrontSpriteByMonIndex::
 	ld [wSpriteFlipped], a
 
 LoadFrontSpriteByMonIndex::
+	ld a, [wcf91]
+	cp MISSINGNO
+	jr z, .validDexNumber
 	push hl
 	ld a, [wd11e]
 	push af
@@ -394,55 +397,11 @@ PrintLevelCommon::
 ; INPUT:
 ; [wd0b5] = pokemon ID
 GetMonHeader::
-	ldh a, [hLoadedROMBank]
-	push af
-	ld a, BANK(BaseStats)
-	call BankswitchCommon
 	push bc
-	push de
 	push hl
-	ld a, [wd11e]
-	push af
-	ld a, [wd0b5]
-	ld [wd11e], a
-	ld de, FossilKabutopsPic
-	ld b, $66 ; size of Kabutops fossil and Ghost sprites
-	cp FOSSIL_KABUTOPS ; Kabutops fossil
-	jr z, .specialID
-	ld de, GhostPic
-	cp MON_GHOST ; Ghost
-	jr z, .specialID
-	ld de, FossilAerodactylPic
-	ld b, $77 ; size of Aerodactyl fossil sprite
-	cp FOSSIL_AERODACTYL ; Aerodactyl fossil
-	jr z, .specialID
-	predef IndexToPokedex   ; convert pokemon ID in [wd11e] to pokedex number
-	ld a, [wd11e]
-	dec a
-	ld bc, BASE_DATA_SIZE
-	ld hl, BaseStats
-	call AddNTimes
-	ld de, wMonHeader
-	ld bc, BASE_DATA_SIZE
-	call CopyData
-	jr .done
-.specialID
-	ld hl, wMonHSpriteDim
-	ld [hl], b ; write sprite dimensions
-	inc hl
-	ld [hl], e ; write front sprite pointer
-	inc hl
-	ld [hl], d
-.done
-	ld a, [wd0b5]
-	ld [wMonHIndex], a
-	pop af
-	ld [wd11e], a
+	callfar GetMonHeader_
 	pop hl
-	pop de
 	pop bc
-	pop af
-	call BankswitchCommon
 	ret
 
 ; copy party pokemon's name to wcd6d

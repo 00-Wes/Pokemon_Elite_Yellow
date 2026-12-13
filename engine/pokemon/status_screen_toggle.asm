@@ -136,7 +136,7 @@ DrawStatusScreenEXPBar:
 	ld a, [wLoadedMonLevel]
 	cp MAX_LEVEL
 	ld b, 64
-	jp z, .draw
+	jp nc, .draw
 	ld a, [wLoadedMonSpecies]
 	ld [wd0b5], a
 	call GetMonHeader
@@ -236,7 +236,7 @@ DrawStatusScreenEXPBar:
 CalcExpToLevelUp:
 	ld a, [wLoadedMonLevel]
 	cp MAX_LEVEL
-	jr z, .atMaxLevel
+	jr nc, .atMaxLevel
 	inc a
 	ld d, a
 	callfar CalcExperience

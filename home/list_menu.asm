@@ -238,6 +238,12 @@ DisplayListMenuIDLoop::
 	jp BankswitchBack
 
 DisplayChooseQuantityMenu::
+	ld a, [wMaxItemQuantity]
+	cp 100
+	jr c, .quantityInRange
+	ld a, 99
+	ld [wMaxItemQuantity], a
+.quantityInRange
 ; text box dimensions/coordinates for just quantity
 	hlcoord 15, 9
 	lb bc, 1, 3 ; height and width

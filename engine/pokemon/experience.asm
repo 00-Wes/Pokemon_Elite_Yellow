@@ -6,6 +6,10 @@ CalcLevelFromExperience::
 	ld d, $1 ; init level to 1
 .loop
 	inc d ; increment level
+	jr nz, .calculate
+	dec d
+	ret
+.calculate
 	call CalcExperience
 	push hl
 	ld hl, wLoadedMonExp + 2 ; current exp

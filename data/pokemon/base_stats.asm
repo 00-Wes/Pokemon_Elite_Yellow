@@ -152,3 +152,68 @@ INCLUDE "data/pokemon/base_stats/dragonite.asm"
 INCLUDE "data/pokemon/base_stats/mewtwo.asm"
 INCLUDE "data/pokemon/base_stats/mew.asm"
 	assert_table_length NUM_POKEMON
+
+MissingNoBaseStats::
+	db 0
+	db 33, 136, 0, 29, 6
+	db BIRD, NORMAL
+	db 190
+	db 50
+	db $77
+	dw MissingNoPicFront, MissingNoPicBack
+	db WATER_GUN, WATER_GUN, SKY_ATTACK, NO_MOVE
+	db GROWTH_MEDIUM_FAST
+	ds (NUM_TM_HM + 7) / 8, 0
+	db 0
+
+GetMonHeader_::
+	push bc
+	push de
+	push hl
+	ld a, [wd11e]
+	push af
+	ld a, [wd0b5]
+	ld [wd11e], a
+	cp MISSINGNO
+	jr nz, .normalID
+	ld hl, MissingNoBaseStats
+	jr .copyBaseData
+.normalID
+	ld de, FossilKabutopsPic
+	ld b, $66
+	cp FOSSIL_KABUTOPS
+	jr z, .specialID
+	ld de, GhostPic
+	cp MON_GHOST
+	jr z, .specialID
+	ld de, FossilAerodactylPic
+	ld b, $77
+	cp FOSSIL_AERODACTYL
+	jr z, .specialID
+	predef IndexToPokedex
+	ld a, [wd11e]
+	dec a
+	ld bc, BASE_DATA_SIZE
+	ld hl, BaseStats
+	call AddNTimes
+.copyBaseData
+	ld de, wMonHeader
+	ld bc, BASE_DATA_SIZE
+	call CopyData
+	jr .done
+.specialID
+	ld hl, wMonHSpriteDim
+	ld [hl], b
+	inc hl
+	ld [hl], e
+	inc hl
+	ld [hl], d
+.done
+	ld a, [wd0b5]
+	ld [wMonHIndex], a
+	pop af
+	ld [wd11e], a
+	pop hl
+	pop de
+	pop bc
+	ret

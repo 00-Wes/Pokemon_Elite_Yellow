@@ -228,6 +228,7 @@ LoadTownMap_Fly::
 	call PlaySound
 	ld a, [hl]
 	ld [wDestinationMap], a
+	callfar CheckMissingNoFlyDestination
 	ld hl, wd732
 	set 3, [hl]
 	inc hl

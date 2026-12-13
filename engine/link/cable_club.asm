@@ -729,8 +729,17 @@ TradeCenter_Trade:
 	call LoadScreenTilesFromBuffer1
 	ld a, [wCurrentMenuItem]
 	and a
-	jr z, .tradeConfirmed
+	jr nz, .cancelTrade
+	ld a, [wTradingWhichEnemyMon]
+	ld hl, wEnemyPartySpecies
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	cp MISSINGNO
+	jr nz, .tradeConfirmed
 ; if trade cancelled
+.cancelTrade
 	ld a, $1
 	ld [wSerialExchangeNybbleSendData], a
 	hlcoord 0, 12

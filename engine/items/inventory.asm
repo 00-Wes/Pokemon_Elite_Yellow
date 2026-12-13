@@ -58,10 +58,17 @@ AddItemToInventory_::
 	ld [hl], $ff ; store terminator
 	jp .success
 .increaseItemQuantity ; increase the quantity of an item already in the inventory
+	ld a, [hl]
+	cp 100
+	jr c, .tryIncreasingQuantity
+	inc hl
+	jp .addAnotherStackOfItem
+.tryIncreasingQuantity
 	ld a, [wItemQuantity]
 	ld b, a ; b = quantity to add
 	ld a, [hl] ; a = existing item quantity
 	add b ; a = new item quantity
+	jr c, .increaseItemQuantityFailed
 	cp 100
 	jp c, .storeNewQuantity ; if the new quantity is less than 100, store it
 ; if the new quantity is greater than or equal to 100,

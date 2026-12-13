@@ -122,6 +122,8 @@ ViridianCityOldManEndCatchTrainingScript:
 	call UpdateSprites
 	call Delay3
 	SetEvent EVENT_COMPLETED_CATCH_TRAINING_AGAIN
+	ld a, 1
+	ld [wMissingNoCoastState], a
 	xor a
 	ld [wJoyIgnore], a
 	ld a, TEXT_VIRIDIANCITY_OLD_MAN_YOU_NEED_TO_WEAKEN_THE_TARGET

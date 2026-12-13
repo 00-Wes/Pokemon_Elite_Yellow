@@ -1,4 +1,10 @@
 CableClubNPC::
+	callfar PartyHasMissingNo
+	jr nc, .welcome
+	ld hl, CableClubNPCMissingNoText
+	call PrintText
+	ret
+.welcome
 	ld hl, CableClubNPCWelcomeText
 	call PrintText
 	call CheckPikachuFollowingPlayer
@@ -184,6 +190,10 @@ CableClubNPCAreaReservedFor2FriendsLinkedByCableText:
 
 CableClubNPCWelcomeText:
 	text_far _CableClubNPCWelcomeText
+	text_end
+
+CableClubNPCMissingNoText:
+	text_far _CableClubNPCMissingNoText
 	text_end
 
 CableClubNPCPleaseApplyHereHaveToSaveText:

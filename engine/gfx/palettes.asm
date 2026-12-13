@@ -312,6 +312,16 @@ DeterminePaletteID:
 	ld a, [hl]
 DeterminePaletteIDOutOfBattle:
 	ld [wd11e], a
+	cp MISSINGNO
+	jr nz, .notMissingNo
+	xor a
+	ld [wd11e], a
+	ld e, a
+	ld d, a
+	ld hl, MonsterPalettes
+	ld a, PAL_MISSINGNO
+	ret
+.notMissingNo
 	and a ; is the mon index 0?
 	jr z, .skipDexNumConversion
 	push bc

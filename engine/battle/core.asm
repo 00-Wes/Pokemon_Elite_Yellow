@@ -2062,6 +2062,8 @@ DrawEnemyHUDAndHPBar:
 	cp 2
 	jr z, .notOwned
 	ld a, [wEnemyMonSpecies2]
+	cp MISSINGNO
+	jr z, .notOwned
 	ld [wd11e], a
 	ld hl, IndexToPokedex
 	ld b, BANK(IndexToPokedex)
@@ -2229,7 +2231,7 @@ DisplayBattleMenu::
 	; to get overwritten when entering a map with wild Pokémon,
 	; but an oversight prevents this in Cinnabar and Route 21,
 	; so the infamous MissingNo. glitch can show up.
-	; However, this has been fixed in Yellow.
+	; This project recreates a safe version of the coastal encounter separately.
 	ld hl, wPlayerName
 	ld de, wLinkEnemyTrainerName
 	ld bc, NAME_LENGTH
@@ -6606,6 +6608,11 @@ LoadEnemyMonData:
 	ld bc, NAME_LENGTH
 	call CopyData
 	ld a, [wEnemyMonSpecies2]
+	cp MISSINGNO
+	jr nz, .markPokedexSeen
+	callfar DuplicateMissingNoItem
+	jr .markedPokedexSeen
+.markPokedexSeen
 	ld [wd11e], a
 	predef IndexToPokedex
 	ld a, [wd11e]
@@ -6614,6 +6621,7 @@ LoadEnemyMonData:
 	ld b, FLAG_SET
 	ld hl, wPokedexSeen
 	predef FlagActionPredef ; mark this mon as seen in the pokedex
+.markedPokedexSeen
 	ld hl, wEnemyMonLevel
 	ld de, wEnemyMonUnmodifiedLevel
 	ld bc, 1 + NUM_STATS * 2
@@ -7211,6 +7219,13 @@ CalcEXPBarPixelLength:
 	ret
 
 .start
+	ld a, [wBattleMonLevel]
+	cp MAX_LEVEL + 1
+	jr c, .calculate
+	ld a, $40
+	ld [hQuotient + 3], a
+	ret
+.calculate
 	; get the base exp needed for the current level
 	ld a, [wPlayerBattleStatus3]
 	ld hl, wBattleMonSpecies

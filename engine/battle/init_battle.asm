@@ -10,12 +10,15 @@ InitOpponent:
 	jr InitBattleCommon
 
 DetermineWildOpponent:
+	callfar MaintainMissingNoCoast
 	ld a, [wd732]
 	bit BIT_DEBUG_MODE, a
 	jr z, .notDebugMode
 	ldh a, [hJoyHeld]
 	bit BIT_B_BUTTON, a ; disable wild encounters
-	ret nz
+	jr z, .notDebugMode
+	and a ; clear carry so the overworld knows no battle occurred
+	ret
 .notDebugMode
 	ld a, [wNumberOfNoRandomBattleStepsLeft]
 	and a

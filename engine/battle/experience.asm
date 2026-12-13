@@ -252,6 +252,28 @@ GainExperience:
 	ld a, [hl] ; wPartyMon1HP + 1
 	adc b
 	ld [hl], a ; wPartyMon1HP
+	; A level decrease can otherwise underflow the current HP.
+	push af
+	ld a, [wTempLevelStore]
+	ld b, a
+	ld a, [wCurEnemyLVL]
+	cp b
+	jr nc, .hpAdjusted
+	pop af
+	jr nc, .clampHP
+	ld a, [hli]
+	or [hl]
+	dec hl
+	jr nz, .hpDone
+.clampHP
+	xor a
+	ld [hli], a
+	ld [hl], 1
+	dec hl
+	jr .hpDone
+.hpAdjusted
+	pop af
+.hpDone
 	ld a, [wPlayerMonNumber]
 	ld b, a
 	ld a, [wWhichPokemon]
@@ -295,6 +317,14 @@ GainExperience:
 	call CallBattleCore
 	call SaveScreenTilesToBuffer1
 .printGrewLevelText
+	; The move-learning loop below only handles increasing levels.
+	ld a, [wCurEnemyLVL]
+	ld b, a
+	ld a, [wTempLevelStore]
+	cp b
+	jr c, .showGrewLevelText
+	jr .skipLevelUpEvents
+.showGrewLevelText
 	callabd_ModifyPikachuHappiness PIKAHAPPY_LEVELUP
 	ld hl, GrewLevelText
 	call PrintText
@@ -331,6 +361,7 @@ GainExperience:
 	ld c, a
 	ld b, FLAG_SET
 	predef FlagActionPredef
+.skipLevelUpEvents
 	pop hl
 	pop af
 	ld [wCurEnemyLVL], a

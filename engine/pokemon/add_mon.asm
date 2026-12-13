@@ -81,6 +81,8 @@ _AddPartyMon::
 
 ; If the mon is being added to the player's party, update the pokedex.
 	ld a, [wcf91]
+	cp MISSINGNO
+	jr z, .skipPokedex
 	ld [wd11e], a
 	push de
 	predef IndexToPokedex
@@ -103,6 +105,7 @@ _AddPartyMon::
 	ld hl, wPokedexSeen
 	call FlagAction
 
+.skipPokedex
 	pop hl
 	push hl
 
@@ -504,7 +507,7 @@ _MoveMon::
 	add $2
 	ld [wMonDataLocation], a
 	call LoadMonData
-	farcall CalcLevelFromExperience
+	farcall GetStoredMonLevel
 	ld a, d
 	ld [wCurEnemyLVL], a
 	pop hl

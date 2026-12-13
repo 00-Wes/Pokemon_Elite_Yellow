@@ -6,8 +6,16 @@ PrintMonType:
 	call GetMonHeader
 	pop hl
 	push hl
+	ld a, [wMonHIndex]
+	cp MISSINGNO
+	jr nz, .printType1
+	ld de, TypeNames.Bird
+	call PlaceString
+	jr .checkType2
+.printType1
 	ld a, [wMonHType1]
 	call PrintType
+.checkType2
 	ld a, [wMonHType1]
 	ld b, a
 	ld a, [wMonHType2]

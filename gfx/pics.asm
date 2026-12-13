@@ -265,6 +265,9 @@ PidgeotPicBack::       INCBIN "gfx/pokemon/back/pidgeotb.pic"
 StarmiePicFront::      INCBIN "gfx/pokemon/front/starmie.pic"
 StarmiePicBack::       INCBIN "gfx/pokemon/back/starmieb.pic"
 
+MissingNoPicFront::    INCBIN "gfx/pokemon/front/missingno.pic"
+MissingNoPicBack::     INCBIN "gfx/pokemon/back/missingnob.pic"
+
 
 SECTION "Pics 5", ROMX
 

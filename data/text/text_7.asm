@@ -225,6 +225,12 @@ _CableClubNPCWelcomeText::
 	line "Cable Club!"
 	done
 
+_CableClubNPCMissingNoText::
+	text "Please deposit"
+	line "MISSINGNO. before"
+	cont "using the link."
+	done
+
 _CableClubNPCPleaseApplyHereHaveToSaveText::
 	text "Please apply here."
 

@@ -132,7 +132,7 @@ ItemUseBall:
 	ld hl, wGrassRate
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
-	call CopyData ; save the player's name in the Wild Monster data (part of the Cinnabar Island Missingno. glitch)
+	call CopyData ; restore the player's name from the wild monster data
 	ld a, [wBattleType]
 	cp BATTLE_TYPE_OLD_MAN
 	jp nz, .captured
@@ -511,6 +511,8 @@ ItemUseBall:
 	call PrintText
 
 ; Add the caught Pokémon to the Pokédex.
+	callfar DuplicateMissingNoOnCapture
+	jr z, .skipShowingPokedexData
 	predef IndexToPokedex
 	ld a, [wd11e]
 	dec a
@@ -1624,6 +1626,8 @@ ItemUseMedicine:
 
 	pop hl
 	ld a, [hl] ; a = level
+	cp MAX_LEVEL + 1
+	jp nc, .vitaminNoEffect
 	cp b ; MAX_LEVEL on normal mode, level cap on hard mode
 	jp z, .vitaminNoEffect ; can't raise level above 100
 	inc a
@@ -1631,7 +1635,6 @@ ItemUseMedicine:
 	ld [wCurEnemyLVL], a
 	push hl
 	push de
-	ld a, [wCurEnemyLVL]
 	ld d, a
 	callfar CalcExperience ; calculate experience for next level and store it at hExperience
 	pop de
