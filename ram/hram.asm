@@ -399,6 +399,7 @@ hClearLetterPrintingDelayFlags:: db
 
 ; bit 0: draw HP fraction to the right of bar instead of below (for party menu)
 ; bit 1: menu is double spaced
+; bit 4: B closes a Pokédex DATA entry at a page prompt
 hUILayoutFlags:: db
 
 hFieldMoveMonMenuTopMenuItemX:: db

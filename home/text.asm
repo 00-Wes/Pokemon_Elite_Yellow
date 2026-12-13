@@ -255,6 +255,15 @@ PageChar::
 	ldcoord_a 18, 16
 	call ProtectedDelay3
 	call ManualTextScroll
+	ldh a, [hUILayoutFlags]
+	bit 4, a
+	jr z, .advancePage
+	ldh a, [hJoy5]
+	and B_BUTTON
+	jr z, .advancePage
+	pop de
+	jp DoneText
+.advancePage
 	hlcoord 1, 10
 	lb bc, 7, 18
 	call ClearScreenArea

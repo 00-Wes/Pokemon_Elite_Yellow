@@ -55,10 +55,17 @@ ShowPokedexMenu:
 	jr z, .doPokemonListMenu ; if pokemon not seen or player pressed B button
 	dec b
 	jr z, .reopenSideMenuOnMove ; if the player pressed B in the move list
+	dec b
+	jr z, .reopenSideMenuOnData ; if the player pressed B in the dex entry
 	jp .setUpGraphics ; if pokemon data or area was shown
 
 .reopenSideMenuOnMove
-	; the move list cleared the screen, so draw the pokedex again before reopening the side menu
+	ld c, 3 ; the side menu starts on MOVE
+	jr .reopenSideMenu
+.reopenSideMenuOnData
+	ld c, 0 ; the side menu starts on DATA
+.reopenSideMenu
+	push bc
 	callfar LoadPokedexTilePatterns
 	ld b, SET_PAL_GENERIC
 	call RunPaletteCommand
@@ -71,7 +78,7 @@ ShowPokedexMenu:
 	ld [hl], a ; top menu item X
 	call PlaceMenuCursor ; put the list cursor back on the selected pokemon
 	call GBPalNormal
-	ld c, 3 ; the side menu starts on MOVE
+	pop bc
 	jr .handleSideMenu
 
 ; handles the menu on the lower right in the pokedex screen
@@ -83,6 +90,7 @@ ShowPokedexMenu:
 ; 01: the player chose Quit
 ; 02: the pokemon has not been seen yet or the player pressed the B button
 ; 03: the player pressed the B button in the move list
+; 04: the player pressed the B button in the dex entry
 HandlePokedexSideMenu:
 	call PlaceUnfilledArrowMenuCursor
 	ld a, [wCurrentMenuItem]
@@ -175,10 +183,19 @@ ENDC
 	jr .exitSideMenu
 
 .choseData
-	ld a, 0
+	xor a
 	ld [wMoveListCounter], a
+	ldh [hJoy5], a
+	ld hl, hUILayoutFlags
+	set 4, [hl]
 	call ShowPokedexDataInternal
+	ld hl, hUILayoutFlags
+	res 4, [hl]
 	ld b, 0
+	ldh a, [hJoy5]
+	and B_BUTTON
+	jr z, .exitSideMenu
+	ld b, 4
 	jr .exitSideMenu
 
 ; play pokemon cry
@@ -502,6 +519,12 @@ ShowPokedexDataInternal:
 	ld [wd11e], a
 	call DrawDexEntryOnScreen
 	call c, Pokedex_PrintFlavorTextAtRow11
+	ldh a, [hUILayoutFlags]
+	bit 4, a
+	jr z, .waitForButtonPress
+	ldh a, [hJoy5]
+	and B_BUTTON
+	jr nz, .leaveDexEntry
 	jr .waitForButtonPress
 .PrintMoves
 	pop af
