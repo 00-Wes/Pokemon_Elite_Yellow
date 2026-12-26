@@ -575,7 +575,7 @@
 ; S.S. Anne events
 	const_next $5C0
 	const_skip 3
-	const EVENT_SS_ANNE_PARTOFTHEGAME
+	const_skip
 	const EVENT_BEAT_SS_ANNE_5_TRAINER_0
 	const EVENT_BEAT_SS_ANNE_5_TRAINER_1
 	const_skip 26
