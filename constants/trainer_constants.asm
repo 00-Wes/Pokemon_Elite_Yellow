@@ -40,8 +40,8 @@ ENDM
 	trainer_const BLACKBELT      ; $18
 	trainer_const RIVAL1         ; $19
 	trainer_const PROF_OAK       ; $1A
-	trainer_const SMITH 		 ; $0D
-	trainer_const CRAIG          ; $1B
+	const_skip
+	const_skip
 	trainer_const SCIENTIST      ; $1C
 	trainer_const GIOVANNI       ; $1D
 	trainer_const ROCKET         ; $1E
@@ -62,7 +62,7 @@ ENDM
 	trainer_const CHANNELER      ; $2D
 	trainer_const AGATHA         ; $2E
 	trainer_const LANCE          ; $2F
-	trainer_const WEEBRA		 ; $30
+	const_skip
 	trainer_const JANINE		 ; $31
 	trainer_const JOY		 	 ; $32
 	trainer_const JENNY		 	 ; $33

@@ -6590,20 +6590,10 @@ LoadEnemyMonData:
 	inc de
 	ld a, [hl]     ; base exp
 	ld [de], a
-	; Nickname code
-    ld a, [wCurOpponent]
-    cp OPP_CRAIG
-    jr nz, .loadSpeciesName
-    ld hl, .CraigMonsNicks
-    ld a, [wWhichPokemon]
-    call SkipFixedLengthTextEntries
-    jr .copyNick
-.loadSpeciesName
 	ld a, [wEnemyMonSpecies2]
 	ld [wd11e], a
 	call GetMonName
 	ld hl, wcd6d
-.copyNick
 	ld de, wEnemyMonNick
 	ld bc, NAME_LENGTH
 	call CopyData
@@ -6634,9 +6624,6 @@ LoadEnemyMonData:
 	dec b
 	jr nz, .statModLoop
 	ret
-
-.CraigMonsNicks
-	db "JOLTEON@@@@", "AERODACTYL@", "EXEGGUTOR@@", "SNORLAX@@@@", "CLOYSTER@@@", "FURBALL@@@@"
 
 ; calls BattleTransition to show the battle transition animation and initializes some battle variables
 DoBattleTransitionAndInitBattleVariables:

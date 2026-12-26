@@ -327,7 +327,7 @@
 	const EVENT_BEAT_POWER_PLANT_VOLTORB_6
 	const EVENT_BEAT_POWER_PLANT_VOLTORB_7
 	const EVENT_BEAT_ZAPDOS
-	const EVENT_BEAT_CRAIG
+	const_skip
 
 ; Route 11 events
 	const_next $470
@@ -555,7 +555,7 @@
 
 ; Mt. Moon events
 	const_next $570
-	const_skip
+	const EVENT_MT_MOON_SUPER_NERD_LEFT
 	const EVENT_BEAT_MT_MOON_1_TRAINER_0
 	const EVENT_BEAT_MT_MOON_1_TRAINER_1
 	const EVENT_BEAT_MT_MOON_1_TRAINER_2
@@ -742,7 +742,7 @@
 	const_next $8C0
 	const_skip
 	const EVENT_BEAT_MEWTWO
-	const EVENT_BEAT_SMITH
+	const_skip
 
 ; arbitrary flags
 	const_next $8D0
@@ -813,9 +813,9 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 	const EVENT_SEAFOAM4_BOULDER1_DOWN_HOLE
 	const EVENT_SEAFOAM4_BOULDER2_DOWN_HOLE
 	const_skip 8
-	const EVENT_INITIATED_WEEBRA_BATTLE
+	const_skip
 	const EVENT_BEAT_ARTICUNO
-	const EVENT_BEAT_WEEBRA
+	const_skip
 
 ; End of events
 	const_next $A00

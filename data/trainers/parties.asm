@@ -25,8 +25,8 @@ TrainerDataPointers:
 	dw BlackbeltData
 	dw Rival1Data
 	dw ProfOakData
-	dw SmithData
-	dw CraigData
+	dw NoTrainerData
+	dw NoTrainerData
 	dw ScientistData
 	dw GiovanniData
 	dw RocketData
@@ -47,11 +47,14 @@ TrainerDataPointers:
 	dw ChannelerData
 	dw AgathaData
 	dw LanceData
-	dw WeebraData
+	dw NoTrainerData
 	dw JanineData
 	dw JoyData
 	dw JennyData
 	assert_table_length NUM_TRAINERS
+
+NoTrainerData:
+	db 0
 
 ; if first byte != $FF, then
 	; first byte is level (of all pokemon on this team)
@@ -510,13 +513,6 @@ ProfOakData:
 	db $FF, 69, TAUROS, 70, CHARIZARD, 70, VENUSAUR, 70, BLASTOISE, 69, SNORLAX, 70, NIDOKING, 0
 	db $FF, 78, TAUROS, 77, ZAPDOS, 77, ARTICUNO, 77, MOLTRES, 78, SNORLAX, 81, NIDOKING, 0
 
-SmithData:
-    db 65, AERODACTYL, GENGAR, TENTACRUEL, ALAKAZAM, TAUROS, STARMIE, 0
-
-CraigData:
-; Zapdos Fight
-	db 55, JOLTEON, AERODACTYL, EXEGGUTOR, SNORLAX, CLOYSTER, ARCANINE, 0
-
 ScientistData:
 ; Unused
 	db 34, KOFFING, VOLTORB, 0
@@ -788,9 +784,6 @@ LanceData:
 	db $FF, 61, DRAGONITE, 60, GYARADOS, 60, CHARIZARD, 61, AERODACTYL, 62, DRAGONITE, 0
 ; Rematch
 	db $FF, 73, ARCANINE, 73, ELECTABUZZ, 74, SNORLAX, 74, CHARIZARD, 72, KANGASKHAN, 75, DRAGONITE, 0
-
-WeebraData:
-	db 55, SNORLAX, GENGAR, CHARIZARD, VAPOREON, ONIX, MACHAMP, 0
 
 JanineData:
 ; Fuchsia Gym

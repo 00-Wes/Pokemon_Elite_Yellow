@@ -34,8 +34,8 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1       ; BLACKBELT
 	move_choices 1       ; RIVAL1
 	move_choices 1, 2, 3, 4 ; PROF_OAK
-	move_choices 1, 2, 3, 4 ; SMITH
-	move_choices 1, 2, 3, 4 ; CRAIG
+	move_choices
+	move_choices
 	move_choices 1, 2    ; SCIENTIST
 	move_choices 1, 2, 3 ; GIOVANNI
 	move_choices 1       ; ROCKET
@@ -56,7 +56,7 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1       ; CHANNELER
 	move_choices 1, 2, 3, 4 ; AGATHA
 	move_choices 1, 2, 3, 4 ; LANCE
-	move_choices 1, 2, 3, 4 ; WEEBRA
+	move_choices
 	move_choices 1, 3, 4 ; JANINE
 	move_choices 1, 2, 3, 4 ; JOY
 	move_choices 1, 2, 3, 4 ; JENNY
