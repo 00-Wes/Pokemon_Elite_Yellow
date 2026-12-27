@@ -30,12 +30,22 @@ _CinnabarLabMetronomeRoomScientist1TM35NoRoomText::
 	done
 
 _CinnabarLabMetronomeRoomScientist2Text::
-	text "We are researching"
-	line "amber here"
-	cont "because we have"
-	cont "reason to believe"
-	cont "there could be"
-	cont "DNA in it."
+	text "We are"
+	line "researching"
+	cont "AMBER to see if"
+	cont "we can find any"
+	cont "ancient Pokémon"
+	cont "DNA. If we do,"
+	cont "we believe we"
+	cont "can resurrect an"
+	cont "ancient Pokémon"
+	cont "with the"
+	cont "Resurrection"
+	cont "Machine"
+	cont "that's in the"
+	cont "Testing Room,"
+	cont "without the need"
+	cont "for a fossil."
 	done
 
 _CinnabarLabMetronomeRoomScientist3Text::

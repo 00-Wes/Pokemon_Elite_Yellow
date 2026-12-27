@@ -1,4 +1,17 @@
 CinnabarLabTradeRoom_Script:
+	ld hl, wd492
+	bit 7, [hl]
+	jr nz, .enableText
+	set 7, [hl]
+	CheckEitherEventSet EVENT_GOT_DOME_FOSSIL, EVENT_GOT_HELIX_FOSSIL
+	ld a, HS_CINNABARLABTRADEROOM_SUPER_NERD
+	ld [wMissableObjectIndex], a
+	jr z, .hideSuperNerd
+	predef ShowObject
+	jr .enableText
+.hideSuperNerd
+	predef HideObject
+.enableText
 	jp EnableAutoTextBoxDrawing
 
 CinnabarLabTradeRoom_TextPointers:
@@ -8,7 +21,23 @@ CinnabarLabTradeRoom_TextPointers:
 	dw_const CinnabarLabTradeRoomBeautyText,    TEXT_CINNABARLABTRADEROOM_BEAUTY
 
 CinnabarLabTradeRoomSuperNerdText:
-	text_far _CinnabarLabTradeRoomSuperNerdText
+	text_asm
+	CheckEvent EVENT_GOT_DOME_FOSSIL
+	jr z, .gotHelixFossil
+	ld hl, .DomeFossilText
+	jr .printText
+.gotHelixFossil
+	ld hl, .HelixFossilText
+.printText
+	call PrintText
+	jp TextScriptEnd
+
+.DomeFossilText:
+	text_far _CinnabarLabTradeRoomSuperNerdDomeFossilText
+	text_end
+
+.HelixFossilText:
+	text_far _CinnabarLabTradeRoomSuperNerdHelixFossilText
 	text_end
 
 CinnabarLabTradeRoomGrampsText:

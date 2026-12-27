@@ -31,10 +31,11 @@ _Museum1FScientist1DoYouKnowWhatAmberIsText::
 
 _Museum1FScientist1TheresALabSomewhereText::
 	text "There's a lab"
-	line "somewhere trying"
-	cont "to resurrect"
+	line "on CINNABAR"
+	cont "ISLAND that is"
+	cont "trying to extract"
 	cont "ancient #MON"
-	cont "from AMBER."
+	cont "DNA from AMBER."
 	done
 
 _Museum1FScientist1AmberIsFossilizedTreeSapText::
@@ -108,22 +109,106 @@ _Museum1FOldAmberText::
 	done
 
 _Museum1FResurrectionScientistIntroText::
-	text "Hi, I resurrect"
-	line "Fossils. Do you"
-	cont "have any that you"
-	cont "would like me to"
+	text "I hear that the"
+	line "scientists at the"
+	cont "LAB on CINNABAR"
+	cont "ISLAND are"
+	cont "testing their"
+	cont "Resurrection"
+	cont "Machine, and"
+	cont "supposedly it's"
+	cont "working!"
 
-	para "resurrect for you?"
-	done
-
-_Museum1FResurrectionScientistNoFossilsText::
-	text "Sorry! You don't"
-	line "have any DOME or"
-	cont "HELIX FOSSILS!"
+	para "I wish I had a"
+	line "fossil so that I"
+	cont "could send it to"
+	cont "see if it would"
+	cont "actually get"
+	cont "resurrected."
 	done
 
 _Museum1FResurrectionScientistSeesFossilText::
-	text "Excellent! I will"
-	line "resurrect it"
-	cont "for you."
+	text "What?! You have a"
+	line "fossil?!"
+
+	para "Oh! I know!"
+	line "I have a Pidgeot"
+	cont "that we sometimes"
+	cont "use to send"
+	cont "artifacts back"
+	cont "and forth between"
+	cont "the LAB on"
+	cont "CINNABAR ISLAND"
+	cont "and here."
+
+	para "I could have it"
+	line "fly your fossil"
+	cont "there with a note"
+	cont "asking them to"
+	cont "resurrect the"
+	cont "#MON and send"
+	cont "it back."
+
+	para "Would you like me"
+	line "to do that?"
+	done
+
+_Museum1FResurrectionScientistOfferText::
+	text "I have a Pidgeot"
+	line "that we sometimes"
+	cont "use to send"
+	cont "artifacts back"
+	cont "and forth between"
+	cont "the LAB on"
+	cont "CINNABAR ISLAND"
+	cont "and here."
+
+	para "I could have it"
+	line "fly your fossil"
+	cont "there with a note"
+	cont "asking them to"
+	cont "resurrect the"
+	cont "#MON and send"
+	cont "it back."
+
+	para "Would you like me"
+	line "to do that?"
+	done
+
+_Museum1FResurrectionScientistAcceptText::
+	text "Excellent!"
+	line "I'll take your"
+	cont "fossil and send"
+	cont "it right away!"
+	done
+
+_Museum1FResurrectionScientistRefuseText::
+	text "Oh... well, come"
+	line "back if you ever"
+	cont "change your mind."
+	done
+
+_Museum1FResurrectionScientistReturnText::
+	text "I can't believe"
+	line "it! They actually"
+	cont "resurrected your"
+	cont "#MON!"
+	cont "Here it is!"
+	prompt
+
+_Museum1FResurrectionScientistAweText::
+	text "I am in awe!"
+	line "Do you understand"
+	cont "what this means"
+	cont "for the future of"
+	cont "archeology?! How"
+	cont "many extinct"
+	cont "#MON can be"
+	cont "resurrected?!"
+	cont "What ancient"
+	cont "#MON will I"
+	cont "see that I never"
+	cont "believed I could?"
+	cont "I feel..."
+	cont "overwhelmed."
 	done

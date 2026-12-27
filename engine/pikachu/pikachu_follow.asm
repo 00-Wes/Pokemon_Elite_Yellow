@@ -1190,7 +1190,7 @@ AppendPikachuFollowCommandToBuffer:
 	ld [hl], a
 	ret
 
-RefreshPikachuFollow:
+RefreshPikachuFollow::
 	call ClearPikachuFollowCommandBuffer
 	call ComputePikachuFollowCommand
 	ret c

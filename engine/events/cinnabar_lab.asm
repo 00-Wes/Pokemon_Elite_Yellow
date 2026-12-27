@@ -122,18 +122,34 @@ LoadFossilItemAndMonName::
 	call GetItemName
 	ret
 
-; the Museum scientist resurrects a DOME or HELIX fossil right away
 MuseumScientistResurrectFossil::
+	CheckEvent EVENT_MUSEUM_FOSSIL_REVIVED
+	jp nz, .awe
+	CheckEvent EVENT_MUSEUM_DOME_FOSSIL_PENDING
+	jp nz, .pending
+	CheckEvent EVENT_MUSEUM_HELIX_FOSSIL_PENDING
+	jp nz, .pending
+	call .GetFossilsInBag
+	ld a, [wFilteredBagItemsCount]
+	and a
+	jp z, .introOnly
+	CheckEvent EVENT_MUSEUM_FOSSIL_OFFERED
+	jr nz, .offer
 	ld hl, .IntroText
 	call PrintText
+	call ManualTextScroll
+	ld hl, .SeesFossilText
+	call PrintText
+	SetEvent EVENT_MUSEUM_FOSSIL_OFFERED
+	jr .ask
+.offer
+	ld hl, .OfferText
+	call PrintText
+.ask
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a
 	jp nz, .comeAgain
-	call .GetFossilsInBag
-	ld a, [wFilteredBagItemsCount]
-	and a
-	jp z, .noFossils
 	ld hl, wd730
 	set 6, [hl]
 	xor a
@@ -170,36 +186,35 @@ MuseumScientistResurrectFossil::
 	ld e, a
 	add hl, de
 	ld a, [hl]
-	ld [wFossilItem], a
-	ld b, OMANYTE
-	cp HELIX_FOSSIL
-	jr z, .fossilSelected
-	ld b, KABUTO
-.fossilSelected
-	ld a, b
-	ld [wFossilMon], a
-	call LoadFossilItemAndMonName
-	ld hl, .SeesFossilText
-	call PrintText
-	ld a, [wFossilMon]
-	ld b, a
-	ld c, 20
-	call GivePokemon
-	jr nc, .noSpace
-	ld a, [wFossilItem]
 	ldh [hItemToRemoveID], a
+	cp HELIX_FOSSIL
+	jr z, .helixSelected
+	SetEvent EVENT_MUSEUM_DOME_FOSSIL_PENDING
+	jr .takeFossil
+.helixSelected
+	SetEvent EVENT_MUSEUM_HELIX_FOSSIL_PENDING
+.takeFossil
 	farcall RemoveItemByID
+.startScene
+	ld hl, .AcceptText
+	call PrintText
+	ld a, SCRIPT_MUSEUM1F_SCIENTIST_LEAVES
+	ld [wMuseum1FCurScript], a
 	ret
+.pending
+	CheckEvent EVENT_MUSEUM_FOSSIL_RETURNED
+	jr z, .startScene
+	jp MuseumScientistDeliverFossil
 .comeAgain
-	ld hl, .ComeAgainText
+	ld hl, .RefuseText
 	call PrintText
 	ret
-.noFossils
-	ld hl, .NoFossilsText
+.introOnly
+	ld hl, .IntroText
 	call PrintText
 	ret
-.noSpace
-	ld hl, .NoSpaceText
+.awe
+	ld hl, .AweText
 	call PrintText
 	ret
 
@@ -247,18 +262,41 @@ MuseumScientistResurrectFossil::
 	text_far _Museum1FResurrectionScientistIntroText
 	text_end
 
-.NoFossilsText:
-	text_far _Museum1FResurrectionScientistNoFossilsText
-	text_end
-
 .SeesFossilText:
 	text_far _Museum1FResurrectionScientistSeesFossilText
 	text_end
 
-.ComeAgainText:
-	text_far _Museum1FScientist1ComeAgainText
+.OfferText:
+	text_far _Museum1FResurrectionScientistOfferText
 	text_end
 
-.NoSpaceText:
-	text_far _Museum1FScientist2YouDontHaveSpaceText
+.AcceptText:
+	text_far _Museum1FResurrectionScientistAcceptText
+	text_end
+
+.RefuseText:
+	text_far _Museum1FResurrectionScientistRefuseText
+	text_end
+
+.AweText:
+	text_far _Museum1FResurrectionScientistAweText
+	text_end
+
+MuseumScientistDeliverFossil::
+	ld hl, .ReturnText
+	call PrintText
+	ld b, KABUTO
+	CheckEvent EVENT_MUSEUM_HELIX_FOSSIL_PENDING
+	jr z, .givePokemon
+	ld b, OMANYTE
+.givePokemon
+	ld c, 20
+	call GivePokemon
+	ret nc
+	ResetEvents EVENT_MUSEUM_DOME_FOSSIL_PENDING, EVENT_MUSEUM_HELIX_FOSSIL_PENDING
+	SetEvent EVENT_MUSEUM_FOSSIL_REVIVED
+	ret
+
+.ReturnText:
+	text_far _Museum1FResurrectionScientistReturnText
 	text_end

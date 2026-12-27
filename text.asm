@@ -141,7 +141,6 @@ INCLUDE "text/ViridianPokecenter.asm"
 INCLUDE "text/ViridianMart.asm"
 INCLUDE "text/ViridianNicknameHouse.asm"
 INCLUDE "text/ViridianGym.asm"
-INCLUDE "text/Museum1F.asm"
 INCLUDE "text/Museum2F.asm"
 INCLUDE "text/PewterGym.asm"
 INCLUDE "text/PewterNidoranHouse.asm"
@@ -216,7 +215,6 @@ INCLUDE "text/FuchsiaGoodRodHouse.asm"
 INCLUDE "text/PokemonMansion1F.asm"
 INCLUDE "text/CinnabarGym.asm"
 INCLUDE "text/CinnabarLab.asm"
-INCLUDE "text/CinnabarLabTradeRoom.asm"
 INCLUDE "text/CinnabarLabMetronomeRoom.asm"
 INCLUDE "text/CinnabarLabFossilRoom.asm"
 INCLUDE "text/CinnabarPokecenter.asm"
@@ -233,6 +231,10 @@ INCLUDE "text/SaffronPokecenter.asm"
 INCLUDE "text/MrPsychicsHouse.asm"
 
 INCLUDE "data/text/text_7.asm"
+
+SECTION "Museum Text", ROMX
+
+INCLUDE "text/Museum1F.asm"
 
 SECTION "Text 8", ROMX
 
@@ -259,6 +261,7 @@ INCLUDE "text/move_deleter.asm"
 INCLUDE "text/move_relearner.asm"
 INCLUDE "text/ChampionsRoom.asm"
 INCLUDE "text/Route9.asm"
+INCLUDE "text/CinnabarLabTradeRoom.asm"
 
 INCLUDE "data/text/text_9.asm"
 

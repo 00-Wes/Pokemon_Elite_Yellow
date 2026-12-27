@@ -1,4 +1,10 @@
 MtMoonB2F_Script:
+	; Refresh the text pointer saved by older builds.
+	ld hl, MtMoonB2F_TextPointers
+	ld a, l
+	ld [wCurMapTextPtr], a
+	ld a, h
+	ld [wCurMapTextPtr + 1], a
 	call EnableAutoTextBoxDrawing
 	ld hl, MtMoon3TrainerHeaders
 	ld de, MtMoonB2F_ScriptPointers
@@ -72,6 +78,9 @@ MtMoonB2F_ScriptPointers:
 	dw_const MtMoonB2FScript13,                        SCRIPT_MTMOONB2F_SCRIPT13
 	dw_const MtMoonB2FScript14,                        SCRIPT_MTMOONB2F_SCRIPT14
 	dw_const MtMoonB2FScript15,                        SCRIPT_MTMOONB2F_SCRIPT15
+	dw_const MtMoonB2FSuperNerdLeavesScript,           SCRIPT_MTMOONB2F_SUPER_NERD_LEAVES
+	dw_const MtMoonB2FSuperNerdWalkToExitScript,       SCRIPT_MTMOONB2F_SUPER_NERD_WALK_TO_EXIT
+	dw_const MtMoonB2FSuperNerdExitScript,             SCRIPT_MTMOONB2F_SUPER_NERD_EXIT
 
 MtMoonB2FDefaultScript:
 IF DEF(_DEBUG)
@@ -122,35 +131,28 @@ MtMoonB2FMoveSuperNerdScript:
 	ld a, MTMOONB2F_SUPER_NERD
 	ldh [hSpriteIndex], a
 	call SetSpriteMovementBytesToFF
+	CheckEvent EVENT_GOT_DOME_FOSSIL
+	jr z, .check_helix
 	ld hl, CoordsData_49dc7
 	call ArePlayerCoordsInArray
-	jr c, .asm_49da8
-	ld hl, CoordsData_49dc0
-	call ArePlayerCoordsInArray
-	jr c, .asm_49db0
-	ld hl, CoordsData_49dd5
-	call ArePlayerCoordsInArray
-	jr c, .asm_49d9b
-	ld hl, CoordsData_49dce
-	call ArePlayerCoordsInArray
-	jr c, .asm_49da3
-	jp CheckFightingMapTrainers
-
-.asm_49d9b
-	ld b, SPRITE_FACING_LEFT
-	ld hl, PikachuMovementData_49dd8
-	call MtMoonB2FScript_ApplyPikachuMovementData
-.asm_49da3
-	ld de, MovementData_49ddd
-	jr .asm_49db3
-
-.asm_49da8
+	jr nc, .check_trainers
 	ld b, SPRITE_FACING_RIGHT
 	ld hl, PikachuMovementData_49dca
 	call MtMoonB2FScript_ApplyPikachuMovementData
-.asm_49db0
 	ld de, MovementData_49ddc
-.asm_49db3
+	jr .move_super_nerd
+
+.check_helix
+	CheckEvent EVENT_GOT_HELIX_FOSSIL
+	jr z, .check_trainers
+	ld hl, CoordsData_49dd5
+	call ArePlayerCoordsInArray
+	jr nc, .check_trainers
+	ld b, SPRITE_FACING_LEFT
+	ld hl, PikachuMovementData_49dd8
+	call MtMoonB2FScript_ApplyPikachuMovementData
+	ld de, MovementData_49ddd
+.move_super_nerd
 	ld a, MTMOONB2F_SUPER_NERD
 	ldh [hSpriteIndex], a
 	call MoveSprite
@@ -158,11 +160,8 @@ MtMoonB2FMoveSuperNerdScript:
 	call MtMoonB2FSetScript
 	ret
 
-CoordsData_49dc0:
-	dbmapcoord 12,  7
-	dbmapcoord 11,  6
-	dbmapcoord 12,  5
-	db -1 ; end
+.check_trainers
+	jp CheckFightingMapTrainers
 
 CoordsData_49dc7:
 	dbmapcoord 12,  7
@@ -173,12 +172,6 @@ PikachuMovementData_49dca:
 	db $35
 	db $33
 	db $3f
-
-CoordsData_49dce:
-	dbmapcoord 13,  7
-	dbmapcoord 14,  6
-	dbmapcoord 14,  5
-	db -1 ; end
 
 CoordsData_49dd5:
 	dbmapcoord 13,  7
@@ -216,10 +209,103 @@ MtMoonB2FSuperNerdTakesOtherFossilScript:
 .asm_49e1f
 	ld [wMissableObjectIndex], a
 	predef HideObject
+	ld a, [wXCoord]
+	cp 12
+	ld a, SPRITE_FACING_LEFT
+	jr z, .facePlayer
+	ld a, SPRITE_FACING_RIGHT
+.facePlayer
+	ld [wSprite01StateData1FacingDirection], a
+	ld a, TEXT_MTMOONB2F_SUPER_NERD
+	ldh [hSpriteIndexOrTextID], a
+	call DisplayTextID
+	ld a, A_BUTTON | B_BUTTON | SELECT | START | D_RIGHT | D_LEFT | D_UP | D_DOWN
+	ld [wJoyIgnore], a
+	ret
+
+MtMoonB2FSuperNerdLeavesScript:
+	ld a, A_BUTTON | B_BUTTON | SELECT | START | D_RIGHT | D_LEFT | D_UP | D_DOWN
+	ld [wJoyIgnore], a
+	ld hl, wCurrentMapScriptFlags
+	res 0, [hl]
+	call CheckPikachuFollowingPlayer
+	jr nz, .choosePath
+	call DisablePikachuFollowingPlayer
+	ld hl, wCurrentMapScriptFlags
+	set 0, [hl]
+.choosePath
+	ld a, [wSprite01StateData2MapX]
+	cp 13 + 4
+	ld de, MtMoonB2FSuperNerdLeftPath
+	jr nz, .startWalking
+	ld de, MtMoonB2FSuperNerdRightPath
+.startWalking
+	ld a, MTMOONB2F_SUPER_NERD
+	ldh [hSpriteIndex], a
+	call MoveSprite
+	ld a, SCRIPT_MTMOONB2F_SUPER_NERD_WALK_TO_EXIT
+	jp MtMoonB2FSetScript
+
+MtMoonB2FSuperNerdLeftPath:
+	db NPC_MOVEMENT_UP, NPC_MOVEMENT_UP, NPC_MOVEMENT_UP, -1
+
+MtMoonB2FSuperNerdRightPath:
+	db NPC_MOVEMENT_UP, NPC_MOVEMENT_UP, NPC_MOVEMENT_UP, NPC_MOVEMENT_LEFT, -1
+
+MtMoonB2FSuperNerdWalkToExitScript:
+	ld a, [wd730]
+	bit 0, a
+	ret nz
+	ld a, MTMOONB2F_SUPER_NERD
+	ldh [hSpriteIndex], a
+	ld de, MtMoonB2FSuperNerdExitMovement
+	call MoveSprite
+	ld a, SCRIPT_MTMOONB2F_SUPER_NERD_EXIT
+	jp MtMoonB2FSetScript
+
+MtMoonB2FSuperNerdExitMovement:
+	REPT 9
+		db NPC_MOVEMENT_LEFT
+	ENDR
+	db NPC_MOVEMENT_DOWN, NPC_MOVEMENT_DOWN, NPC_MOVEMENT_DOWN
+	db NPC_MOVEMENT_RIGHT, NPC_MOVEMENT_RIGHT, -1
+
+MtMoonB2FSuperNerdExitScript:
+	ld a, [wd730]
+	bit 0, a
+	jr z, .left
+	ld a, [wSprite01StateData1XPixels]
+	cp $80
+	ret c
+	cp $f1
+	ret nc
+	ld a, MTMOONB2F_SUPER_NERD
+	ldh [hSpriteIndex], a
+	call SetSpriteMovementBytesToFF
+	ld hl, wd730
+	res 0, [hl]
+	xor a
+	ld [wSimulatedJoypadStatesIndex], a
+	ld [wUnusedCD3A], a
+.left
+	SetEvent EVENT_MT_MOON_SUPER_NERD_LEFT
+	call UpdateSprites
+	call MtMoonB2FRestorePikachuFollowing
 	xor a
 	ld [wJoyIgnore], a
 	ld a, SCRIPT_MTMOONB2F_DEFAULT
-	call MtMoonB2FSetScript
+	jp MtMoonB2FSetScript
+
+MtMoonB2FRestorePikachuFollowing:
+	ld hl, wCurrentMapScriptFlags
+	bit 0, [hl]
+	ret z
+	res 0, [hl]
+	call EnablePikachuFollowingPlayer
+	ld a, [wSpritePikachuStateData1ImageIndex]
+	inc a
+	ret z
+	callfar RefreshPikachuFollow
 	ret
 
 MtMoonB2FScript_49e15:
@@ -476,6 +562,8 @@ MtMoonB2FText14:
 
 MtMoonB2FSuperNerdText:
 	text_asm
+	xor a
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	CheckEvent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
 	jr z, .beat_super_nerd
 	; CheckEitherEventSetReuseA EVENT_GOT_DOME_FOSSIL, EVENT_GOT_HELIX_FOSSIL
@@ -503,6 +591,8 @@ MtMoonB2FSuperNerdText:
 .got_a_fossil
 	ld hl, MtMoonB2FSuperNerdTheresAPokemonLabText
 	call PrintText
+	ld a, SCRIPT_MTMOONB2F_SUPER_NERD_LEAVES
+	call MtMoonB2FSetScript
 .done
 	jp TextScriptEnd
 
@@ -541,6 +631,9 @@ MtMoonB2FDomeFossilText:
 	ld [wMissableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_DOME_FOSSIL
+	ld a, HS_CINNABARLABTRADEROOM_SUPER_NERD
+	ld [wMissableObjectIndex], a
+	predef ShowObject
 	ld a, HS_FUCHSIACITY_OMANYTE
 	ld [wMissableObjectIndex], a
 	predef ShowObject
@@ -571,6 +664,9 @@ MtMoonB2FHelixFossilText:
 	ld [wMissableObjectIndex], a
 	predef HideObject
 	SetEvent EVENT_GOT_HELIX_FOSSIL
+	ld a, HS_CINNABARLABTRADEROOM_SUPER_NERD
+	ld [wMissableObjectIndex], a
+	predef ShowObject
 	ld a, HS_FUCHSIACITY_KABUTO
 	ld [wMissableObjectIndex], a
 	predef ShowObject

@@ -513,6 +513,25 @@ CheckSpriteAvailability:
 	ldh a, [hIsHiddenMissableObject]
 	and a
 	jp nz, .spriteInvisible
+	; The missable-object table is full, so this sprite uses an event flag.
+	ldh a, [hCurrentSpriteOffset]
+	cp MTMOONB2F_SUPER_NERD * $10
+	jr nz, .checkVisibility
+	ld a, [wCurMap]
+	cp MT_MOON_B2F
+	jr nz, .checkVisibility
+	CheckEvent EVENT_MT_MOON_SUPER_NERD_LEFT
+	jp nz, .spriteInvisible
+	ld a, [wd730]
+	bit 0, a
+	jr z, .checkVisibility
+	ld a, [wSprite01StateData2MovementByte1]
+	cp WALK
+	jr nc, .checkVisibility
+	; Let his scripted exit continue after he walks beyond the screen.
+	xor a
+	jp .spriteVisible
+.checkVisibility
 	ld h, HIGH(wSpriteStateData2)
 	ldh a, [hCurrentSpriteOffset]
 	add SPRITESTATEDATA2_MOVEMENTBYTE1

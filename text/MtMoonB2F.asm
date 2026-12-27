@@ -63,14 +63,30 @@ _MtMoonB2fSuperNerdEachTakeOneText::
 	done
 
 _MtMoonB2FSuperNerdTheresAPokemonLabText::
-	text "Far away, on"
-	line "CINNABAR ISLAND,"
-	cont "there's a #MON"
-	cont "LAB."
-
-	para "They do research"
-	line "on regenerating"
+	text "The curators"
+	line "behind the"
+	cont "counter at the"
+	cont "MUSEUM seem to"
+	cont "know a lot about"
+	cont "fossils, and they"
+	cont "told me that"
+	cont "there is a lab on"
+	cont "CINNABAR ISLAND"
+	cont "where scientists"
+	cont "are doing"
+	cont "research on"
+	cont "resurrecting"
 	cont "fossils."
+
+	para "I bet they could"
+	line "tell you a lot"
+	cont "about your"
+	cont "fossil. Maybe"
+	cont "you should go"
+	cont "show it to them."
+	cont "But I'm going"
+	cont "straight to"
+	cont "CINNABAR ISLAND."
 	done
 
 _MtMoonB2FSuperNerdThenThisIsMineText::
