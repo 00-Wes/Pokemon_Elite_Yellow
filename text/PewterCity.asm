@@ -76,6 +76,25 @@ _PewterCityYoungsterGoTakeOnBrockText::
 	cont "take on BROCK!"
 	done
 
+_PewterCityYoungsterTM34Text::
+	text "Ah, I see you"
+	line "beat BROCK!"
+	cont "Here, take this!"
+	prompt
+
+_PewterCityYoungsterTM34ExplanationText::
+	text "BROCK's ONIX likes"
+	line "to use that. I"
+	cont "hear it's good"
+	cont "for conserving"
+	cont "POWER POINTS."
+	done
+
+_PewterCityYoungsterReceivedTM34Text::
+	text "<PLAYER> received"
+	line "TM34 BIDE!@"
+	text_end
+
 _PewterCityTrainerTipsText::
 	text "TRAINER TIPS"
 

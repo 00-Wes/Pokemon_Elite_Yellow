@@ -33,10 +33,10 @@ PrepareOAMData::
 .updateEnabled
 	xor a
 	ldh [hOAMBufferOffset], a
-	call .oakInFrontOfPlayer
+	call .escortInFrontOfPlayer
 	ld a, 0
 	jr nc, .spriteLoop
-	ld a, SPRITESTATEDATA1_LENGTH
+	ld a, c
 
 .spriteLoop
 	ldh [hSpriteOffset2], a
@@ -153,20 +153,23 @@ PrepareOAMData::
 	ld a, e
 	ldh [hOAMBufferOffset], a
 .nextSprite
-	ldh a, [hSpriteOffset2]
-	cp 2 * SPRITESTATEDATA1_LENGTH
-	jr nc, .nextSpriteNormally
-	call .oakInFrontOfPlayer
+	call .escortInFrontOfPlayer
 	jr nc, .nextSpriteNormally
 	ldh a, [hSpriteOffset2]
-	and a
-	ld a, 2 * SPRITESTATEDATA1_LENGTH
-	jp z, .spriteLoop
+	cp c
+	jr nz, .advancePastEscort
 	xor a
 	jp .spriteLoop
+.advancePastEscort
+	add SPRITESTATEDATA1_LENGTH
+	cp c
+	jr nz, .checkNextSprite
+	add SPRITESTATEDATA1_LENGTH
+	jr .checkNextSprite
 .nextSpriteNormally
 	ldh a, [hSpriteOffset2]
-	add $10
+	add SPRITESTATEDATA1_LENGTH
+.checkNextSprite
 	cp LOW($100)
 	jp nz, .spriteLoop
 
@@ -197,24 +200,39 @@ PrepareOAMData::
 	jr nz, .clearLoop
 	ret
 
-.oakInFrontOfPlayer
+.escortInFrontOfPlayer
 	ld a, [wNPCMovementScriptPointerTableNum]
 	cp 1
-	jr nz, .oakNotInFront
+	jr z, .oak
+	cp 3
+	jr nz, .notInFront
+	ld a, [wCurMap]
+	cp PEWTER_CITY
+	jr nz, .notInFront
+	ld a, [wNPCMovementScriptFunctionNum]
+	cp 1
+	jr nz, .notInFront
+	ld c, PEWTERCITY_YOUNGSTER * SPRITESTATEDATA1_LENGTH
+	ld hl, wSpriteStateData1 + PEWTERCITY_YOUNGSTER * SPRITESTATEDATA1_LENGTH + SPRITESTATEDATA1_YPIXELS
+	jr .compareY
+.oak
+	ld c, SPRITESTATEDATA1_LENGTH
+	ld hl, wSprite01StateData1YPixels
+.compareY
 	ld a, [wd730]
 	bit 7, a
-	jr z, .oakNotInFront
+	jr z, .notInFront
 	ld a, [wSpritePlayerStateData1YPixels]
 	add 4
 	ld b, a
-	ld a, [wSprite01StateData1YPixels]
+	ld a, [hl]
 	add 4
 	cp b
-	jr c, .oakNotInFront
-	jr z, .oakNotInFront
+	jr c, .notInFront
+	jr z, .notInFront
 	scf
 	ret
-.oakNotInFront
+.notInFront
 	and a
 	ret
 

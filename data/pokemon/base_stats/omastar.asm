@@ -17,8 +17,8 @@
 	tmhm TOXIC,        HORN_DRILL,   BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  \
 	     BUBBLEBEAM,   WATER_GUN,    ICE_BEAM,     BLIZZARD,     HYPER_BEAM,   \
 	     SUBMISSION,   SEISMIC_TOSS, RAGE,         MIMIC,        DOUBLE_TEAM,  \
-	     REFLECT,      BIDE,         SKULL_BASH,   REST,         SUBSTITUTE,   \
-	     SURF,   ROCK_SLIDE
+	     REFLECT,      BIDE,         ROCK_THROW,   SKULL_BASH,   REST,         \
+	     ROCK_SLIDE,   SUBSTITUTE,   SURF
 	; end
 
 	db 0 ; padding

@@ -14,10 +14,11 @@
 	db GROWTH_SLOW ; growth rate
 
 	; tm/hm learnset
-	tmhm RAZOR_WIND,   FLAMETHROWER,   TOXIC,        TAKE_DOWN,    DOUBLE_EDGE,  \
-	     HYPER_BEAM,   RAGE,         DRAGON_RAGE,  EARTHQUAKE, MIMIC,          \
-	     DOUBLE_TEAM, REFLECT,      BIDE,         FIRE_BLAST,   SWIFT,         \
-		 SKY_ATTACK,  REST,         SUBSTITUTE,   FLY,  ROCK_SLIDE
+	tmhm RAZOR_WIND,   FLAMETHROWER, TOXIC,        TAKE_DOWN,    DOUBLE_EDGE,  \
+	     HYPER_BEAM,   RAGE,         DRAGON_RAGE,  EARTHQUAKE,   MIMIC,        \
+	     DOUBLE_TEAM,  REFLECT,      BIDE,         ROCK_THROW,   FIRE_BLAST,   \
+	     SWIFT,        SKY_ATTACK,   REST,         ROCK_SLIDE,   SUBSTITUTE,   \
+	     FLY
 	; end
 
 	db 0 ; padding

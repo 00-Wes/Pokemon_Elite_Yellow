@@ -14,9 +14,10 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm FLAMETHROWER, TOXIC, BODY_SLAM,   HYPER_BEAM,   RAGE,   MEGA_DRAIN,   \
-	     THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  BIDE,         \
-	     SELFDESTRUCT, FIRE_BLAST,   REST,         EXPLOSION,    SUBSTITUTE
+	tmhm FLAMETHROWER, TOXIC,        BODY_SLAM,    HYPER_BEAM,   RAGE,         \
+	     MEGA_DRAIN,   THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  \
+	     BIDE,         SELFDESTRUCT, FIRE_BLAST,   SLUDGE,       REST,         \
+	     EXPLOSION,    SUBSTITUTE
 	; end
 
 	db 0 ; padding

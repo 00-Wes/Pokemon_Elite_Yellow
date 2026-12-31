@@ -136,31 +136,38 @@ _ViridianCityOldManSleepyPrivatePropertyText::
 	done
 
 ViridianCityFisherYouCanHaveThisText::
-	text "Yawn!"
-	line "I must have dozed"
-	cont "off in the sun."
+	text "Yawn..."
+    line "I am so tired."
 
-	para "I had this dream"
-	line "about a DROWZEE"
-	cont "eating my dream."
-	cont "What's this?"
-	cont "Where did this TM"
-	cont "come from?"
+    para "Ever..."
+    line "since..."
+    cont "I found this"
+    cont "TM..."
 
-	para "This is spooky!"
-	line "Here, you can"
-	cont "have this TM."
+    para "I have had"
+    line "almost no sleep"
+    cont "because I keep"
+    cont "having horrible"
+    cont "nightmares."
+
+    para "This is spooky!"
+    line "I don't want this"
+    cont "TM anymore."
+    cont "Here, you can"
+    cont "have it."
 	prompt
 
 _ViridianCityFisherReceivedTM42Text::
 	text "<PLAYER> received"
-	line "TM42 DRMEATR!@"
+	line "TM42 NTSHADE!@"
 	text_end
 
 _ViridianCityFisherTM42ExplanationText::
 	text "TM42 contains"
-	line "DREAM EATER..."
-	cont "...Snore..."
+	line "NIGHT SHADE..."
+	cont "Maybe I can get"
+    cont "some good sleep"
+    cont "now."
 	done
 
 _ViridianCityFisherTM42NoRoomText::

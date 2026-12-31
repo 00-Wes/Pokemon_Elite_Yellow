@@ -18,9 +18,9 @@
 	     TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  HYPER_BEAM,   \
 	     SUBMISSION,   COUNTER,      SEISMIC_TOSS, RAGE,         SOLARBEAM,    \
 	     DRAGON_RAGE,  EARTHQUAKE,   FISSURE,      DIG,          MIMIC,        \
-	     DOUBLE_TEAM,  REFLECT,      BIDE,         FIRE_BLAST,   SWIFT,        \
-	     SKULL_BASH,   SKY_ATTACK,   REST,         SUBSTITUTE,   CUT,          \        
-	     FLY,          STRENGTH
+	     DOUBLE_TEAM,  REFLECT,      BIDE,         ROCK_THROW,   FIRE_BLAST,   \
+	     SWIFT,        SKULL_BASH,   SKY_ATTACK,   REST,         SUBSTITUTE,   \
+	     CUT,          FLY,          STRENGTH
 	; end
 
 	db 0 ; padding

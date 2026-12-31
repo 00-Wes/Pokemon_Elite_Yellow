@@ -15,9 +15,9 @@
 
 	; tm/hm learnset
 	tmhm SWORDS_DANCE, TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  \
-	     HYPER_BEAM,   RAGE,         MEGA_DRAIN,   SOLARBEAM,    MIMIC,        \
-	     DOUBLE_TEAM,  REFLECT,      BIDE,         REST,         SUBSTITUTE,   \
-	     ROCK_SLIDE,   EARTHQUAKE,   CUT
+	     HYPER_BEAM,   RAGE,         MEGA_DRAIN,   SOLARBEAM,    EARTHQUAKE,   \
+	     MIMIC,        DOUBLE_TEAM,  REFLECT,      BIDE,         ROCK_THROW,   \
+	     SLUDGE,       REST,         ROCK_SLIDE,   SUBSTITUTE,   CUT
 	; end
 
 	db 0 ; padding

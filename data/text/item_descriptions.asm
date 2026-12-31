@@ -528,7 +528,7 @@ _TM36Description::
 	prompt
 
 _TM37Description::
-	text "Eggs are hurled at"
+	text "Hurls rocks at"
 	next "the foe."
 	prompt
 
@@ -548,13 +548,13 @@ _TM40Description::
 	prompt
 
 _TM41Description::
-	text "Restores HP by 1/2"
-	next "the user's max HP."
+	text "Throws sludge that"
+	next "may poison."
 	prompt
 
 _TM42Description::
-	text "Steals HP from a"
-	next "sleeping victim."
+	text "Target sees a"
+	next "harrowing mirage."
 	prompt
 
 _TM43Description::

@@ -16,8 +16,8 @@
 	; tm/hm learnset
 	tmhm SWORDS_DANCE, TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  \
 	     RAGE,         MEGA_DRAIN,   SOLARBEAM,    DIG,          MIMIC,        \
-	     DOUBLE_TEAM,  REFLECT,      BIDE,         SKULL_BASH,   REST,         \
-	     SUBSTITUTE,   CUT
+	     DOUBLE_TEAM,  REFLECT,      BIDE,         SKULL_BASH,   SLUDGE,       \
+	     REST,         SUBSTITUTE,   CUT
 	; end
 
 	db 0 ; padding

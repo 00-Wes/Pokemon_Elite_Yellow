@@ -87,12 +87,12 @@ _PewterGymBrockWaitTakeThisText::
 	line "with you!"
 	done
 
-_PewterGymReceivedTM34Text::
+_PewterGymReceivedTM37Text::
 	text "<PLAYER> received"
-	line "TM34 BIDE!@"
+	line "TM37 RCKTHRW!@"
 	text_end
 
-_TM34ExplanationText::
+_TM37ExplanationText::
 	text_start
 
 	para "A TM contains a"
@@ -107,16 +107,16 @@ _TM34ExplanationText::
 	cont "pick the #MON"
 	cont "carefully!"
 
-	para "TM34 contains"
-	line "BIDE!"
+	para "TM37 contains"
+	line "ROCK THROW!"
 
-	para "Your #MON will"
-	line "absorb damage in"
-	cont "battle then pay"
-	cont "it back double!"
+	para "Your #MON"
+	line "picks up a small"
+	cont "rock and hurls it"
+	cont "full force!"
 	done
 
-_PewterGymTM34NoRoomText::
+_PewterGymTM37NoRoomText::
 	text "You don't have"
 	line "room for this!"
 	done

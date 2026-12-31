@@ -6,7 +6,7 @@ _BillsHouseBillDontLeaveText::
 _BillsHouseBillImNotAPokemonText::
 	text "Hiya! I'm a"
 	line "#MON..."
-	cont "...No I'm not!"
+	cont "Wait! No I'm not!"
 
 	para "Call me BILL!"
 	line "I'm a true blue"

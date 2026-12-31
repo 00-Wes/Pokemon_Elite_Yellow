@@ -827,7 +827,7 @@ DoScriptedNPCMovement:
 	jr nz, .checkIfMovingDown
 	call GetSpriteScreenYPointer
 	ld c, SPRITE_FACING_UP
-	ld a, -2 ; vanilla step: scripted NPCs are updated at 30 Hz again
+	ld a, -2
 	jr .move
 .checkIfMovingDown
 	cp NPC_MOVEMENT_DOWN
@@ -857,10 +857,11 @@ DoScriptedNPCMovement:
 	ld b, a
 	ld a, [wNPCMovementScriptPointerTableNum]
 	cp 1
+	jr z, .halfSpeed
+	cp 3
 	jr nz, .moveSprite
-	ld a, b
-	sra a
-	ld b, a
+.halfSpeed
+	sra b
 .moveSprite
 	ld a, [hl]
 	add b
@@ -889,10 +890,17 @@ DoScriptedNPCMovement:
 	add SPRITESTATEDATA2_GRASSPRIORITY
 	ld l, a
 	ld [hl], c
+.animate
+	ld a, [wNPCMovementScriptPointerTableNum]
+	cp 1
+	jr z, .checkAnimationPhase
+	cp 3
+	jr nz, .advanceAnimation
+.checkAnimationPhase
 	ldh a, [hOverworld60FPSPhase]
 	and a
 	jr z, .advanceStep
-.animate
+.advanceAnimation
 	call AnimScriptedNPCMovement
 .advanceStep
 	ld hl, wScriptedNPCWalkCounter
@@ -909,7 +917,10 @@ InitScriptedNPCMovement:
 	call SetScriptedNPCWalkCounter
 	ld a, [wNPCMovementScriptPointerTableNum]
 	cp 1
+	jr z, .checkAnimationPhase
+	cp 3
 	jr nz, .animate
+.checkAnimationPhase
 	ldh a, [hOverworld60FPSPhase]
 	and a
 	ret z
@@ -919,8 +930,11 @@ InitScriptedNPCMovement:
 SetScriptedNPCWalkCounter:
 	ld a, [wNPCMovementScriptPointerTableNum]
 	cp 1
+	jr z, .sixteen
+	cp 3
 	ld a, 8
 	jr nz, .setCounter
+.sixteen
 	ld a, 16
 .setCounter
 	ld [wScriptedNPCWalkCounter], a

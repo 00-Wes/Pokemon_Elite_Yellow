@@ -16,6 +16,10 @@ PewterCity_ScriptPointers:
 	dw_const PewterCityYoungsterShowsPlayerGymScript,     SCRIPT_PEWTERCITY_YOUNGSTER_SHOWS_PLAYER_GYM
 	dw_const PewterCityHideYoungsterScript,               SCRIPT_PEWTERCITY_HIDE_YOUNGSTER
 	dw_const PewterCityResetYoungsterScript,              SCRIPT_PEWTERCITY_RESET_YOUNGSTER
+	dw_const PewterCityStartYoungsterDepartureScript,    SCRIPT_PEWTERCITY_START_YOUNGSTER_DEPARTURE
+	dw_const PewterCityPrepareYoungsterApproachScript,   SCRIPT_PEWTERCITY_PREPARE_YOUNGSTER_APPROACH
+	dw_const PewterCityWaitForYoungsterApproachScript,    SCRIPT_PEWTERCITY_WAIT_FOR_YOUNGSTER_APPROACH
+	dw_const PewterCityWaitUntilPlayerLeavesTriggerScript, SCRIPT_PEWTERCITY_WAIT_UNTIL_PLAYER_LEAVES_TRIGGER
 
 PewterCityDefaultScript:
 	xor a
@@ -25,27 +29,96 @@ PewterCityDefaultScript:
 	ret
 
 PewterCityCheckPlayerLeavingEastScript:
+	ld hl, PewterCityPlayerLeavingEastCoords
+	call ArePlayerCoordsInArray
+	ret nc
 	CheckEvent EVENT_BEAT_BROCK
-	ret nz
+	jr nz, .afterBrock
 IF DEF(_DEBUG)
 	call DebugPressedOrHeldB
 	ret nz
 ENDC
-	ld hl, PewterCityPlayerLeavingEastCoords
-	call ArePlayerCoordsInArray
-	ret nc
+	jr .approach
+.afterBrock
+	CheckEvent EVENT_GOT_TM34_FROM_PEWTER_YOUNGSTER
+	ret nz
+.approach
+	ld a, SELECT | START | D_RIGHT | D_LEFT | D_UP | D_DOWN
+	ld [wJoyIgnore], a
+	ld a, PEWTERCITY_YOUNGSTER
+	ld [wSpriteIndex], a
+	call GetSpritePosition2
+	ld a, SCRIPT_PEWTERCITY_PREPARE_YOUNGSTER_APPROACH
+	ld [wPewterCityCurScript], a
+	ret
+
+PewterCityPlayerLeavingEastCoords:
+	dbmapcoord 35, 17
+	dbmapcoord 35, 18
+	dbmapcoord 35, 19
+	db -1 ; end
+
+PewterCityPrepareYoungsterApproachScript:
+	ld a, SCRIPT_PEWTERCITY_WAIT_FOR_YOUNGSTER_APPROACH
+	ld [wPewterCityCurScript], a
+	ld a, [wYCoord]
+	cp 17
+	ret z
+	ld de, MovementData_PewterYoungsterApproachTwo
+	cp 19
+	jr z, .moveYoungster
+	ld de, MovementData_PewterYoungsterApproachOne
+.moveYoungster
+	ld a, PEWTERCITY_YOUNGSTER
+	ldh [hSpriteIndex], a
+	jp MoveSprite
+
+PewterCityWaitForYoungsterApproachScript:
+	ld a, [wd730]
+	bit 0, a
+	ret nz
 	ld a, SELECT | START | D_RIGHT | D_LEFT | D_UP | D_DOWN
 	ld [wJoyIgnore], a
 	ld a, TEXT_PEWTERCITY_YOUNGSTER
 	ldh [hSpriteIndexOrTextID], a
 	jp DisplayTextID
 
-PewterCityPlayerLeavingEastCoords:
-	dbmapcoord 35, 17
-	dbmapcoord 36, 17
-	dbmapcoord 37, 18
-	dbmapcoord 37, 19
-	db -1 ; end
+MovementData_PewterYoungsterApproachTwo:
+	db NPC_MOVEMENT_DOWN
+MovementData_PewterYoungsterApproachOne:
+	db NPC_MOVEMENT_DOWN
+	db -1
+
+PewterCityWaitUntilPlayerLeavesTriggerScript:
+	ld a, [wd730]
+	bit 0, a
+	ret nz
+	; If he walked down to the player, send him back to his spot first.
+	ld a, [wSprite05StateData2MapY]
+	ld de, MovementData_PewterYoungsterReturnOne
+	cp 16 + 4 + 1
+	jr z, .returnYoungster
+	ld de, MovementData_PewterYoungsterReturnTwo
+	cp 16 + 4 + 2
+	jr z, .returnYoungster
+	xor a
+	ld [wJoyIgnore], a ; MoveSprite leaves input locked
+	ld hl, PewterCityPlayerLeavingEastCoords
+	call ArePlayerCoordsInArray
+	ret c
+	ld a, SCRIPT_PEWTERCITY_DEFAULT
+	ld [wPewterCityCurScript], a
+	ret
+.returnYoungster
+	ld a, PEWTERCITY_YOUNGSTER
+	ldh [hSpriteIndex], a
+	jp MoveSprite
+
+MovementData_PewterYoungsterReturnTwo:
+	db NPC_MOVEMENT_UP
+MovementData_PewterYoungsterReturnOne:
+	db NPC_MOVEMENT_UP
+	db -1
 
 PewterCitySuperNerd1ShowsPlayerMuseumScript:
 	ld a, [wNPCMovementScriptPointerTableNum]
@@ -81,6 +154,21 @@ PewterCitySuperNerd1ShowsPlayerMuseumScript:
 	ld de, MovementData_PewterMuseumGuyExit
 	call MoveSprite
 	ld a, SCRIPT_PEWTERCITY_HIDE_SUPER_NERD1
+	ld [wPewterCityCurScript], a
+	ret
+
+PewterCityStartYoungsterDepartureScript:
+	ld a, SELECT | START | D_RIGHT | D_LEFT | D_UP | D_DOWN
+	ld [wJoyIgnore], a
+	ld a, PEWTERCITY_YOUNGSTER
+	ld [wSpriteIndex], a
+	ld a, BANK(PewterGymGuyMovementScriptPointerTable)
+	ld [wNPCMovementScriptBank], a
+	ld a, 3
+	ld [wNPCMovementScriptPointerTableNum], a
+	ld a, 2
+	ld [wNPCMovementScriptFunctionNum], a
+	ld a, SCRIPT_PEWTERCITY_DEFAULT
 	ld [wPewterCityCurScript], a
 	ret
 
@@ -150,11 +238,16 @@ PewterCityYoungsterShowsPlayerGymScript:
 	ret
 
 MovementData_PewterGymGuyExit:
-	db NPC_MOVEMENT_RIGHT
-	db NPC_MOVEMENT_RIGHT
-	db NPC_MOVEMENT_RIGHT
-	db NPC_MOVEMENT_RIGHT
-	db NPC_MOVEMENT_RIGHT
+	db NPC_MOVEMENT_DOWN
+	db NPC_MOVEMENT_LEFT
+	db NPC_MOVEMENT_LEFT
+	db NPC_MOVEMENT_LEFT
+	db NPC_MOVEMENT_UP
+	db NPC_MOVEMENT_UP
+	db NPC_MOVEMENT_UP
+	db NPC_MOVEMENT_UP
+	db NPC_MOVEMENT_UP
+	db NPC_MOVEMENT_UP
 	db -1 ; end
 
 PewterCityHideYoungsterScript:
@@ -283,6 +376,8 @@ PewterCitySuperNerd2Text:
 
 PewterCityYoungsterText:
 	text_asm
+	CheckEvent EVENT_BEAT_BROCK
+	jp nz, PewterCityYoungsterGiveTM34
 	ld hl, .YoureATrainerFollowMeText
 	call PrintText
 	xor a
@@ -294,13 +389,62 @@ PewterCityYoungsterText:
 	ld [wNPCMovementScriptBank], a
 	ld a, PEWTERCITY_YOUNGSTER
 	ld [wSpriteIndex], a
+	ld a, [wPewterCityCurScript]
+	cp SCRIPT_PEWTERCITY_WAIT_FOR_YOUNGSTER_APPROACH
+	jr z, .positionSaved
 	call GetSpritePosition2
+.positionSaved
 	ld a, SCRIPT_PEWTERCITY_YOUNGSTER_SHOWS_PLAYER_GYM
 	ld [wPewterCityCurScript], a
 	jp TextScriptEnd
 
 .YoureATrainerFollowMeText:
 	text_far _PewterCityYoungsterYoureATrainerFollowMeText
+	text_end
+
+PewterCityYoungsterGiveTM34:
+	CheckEvent EVENT_GOT_TM34_FROM_PEWTER_YOUNGSTER
+	jr nz, .Done
+	ld hl, .TM34Text
+	call PrintText
+	lb bc, TM_BIDE, 1
+	call GiveItem
+	jr c, .Success
+	ld hl, .TM34NoRoomText
+	call PrintText
+	xor a
+	ld [wJoyIgnore], a
+	ld a, SCRIPT_PEWTERCITY_WAIT_UNTIL_PLAYER_LEAVES_TRIGGER
+	ld [wPewterCityCurScript], a
+	jr .Done
+.Success
+	ld hl, .TM34ReceivedText
+	call PrintText
+	ld hl, .TM34ExplanationText
+	call PrintText
+	SetEvent EVENT_GOT_TM34_FROM_PEWTER_YOUNGSTER
+	ld a, SCRIPT_PEWTERCITY_START_YOUNGSTER_DEPARTURE
+	ld [wPewterCityCurScript], a
+.Done
+	jp TextScriptEnd
+
+.TM34Text:
+	text_far _PewterCityYoungsterTM34Text
+	text_end
+
+.TM34ReceivedText:
+	text_far _PewterCityYoungsterReceivedTM34Text
+	sound_get_item_1
+	text_promptbutton
+	text_end
+
+.TM34ExplanationText:
+	text_far _PewterCityYoungsterTM34ExplanationText
+	text_end
+
+.TM34NoRoomText:
+	text "You don't have"
+	line "room for this!"
 	text_end
 
 PewterCityYoungsterGoTakeOnBrockText:

@@ -48,10 +48,11 @@ _CeladonCityGramps3ReceivedTM41Text::
 
 _CeladonCityGramps3TM41ExplanationText::
 	text "TM41 teaches"
-	line "SOFTBOILED!"
+	line "SLUDGE!"
 
-	para "Not many #MON"
-	line "can use it!"
+	para "I found this"
+    line "when cleaning"
+    cont "out my pond."
 	done
 
 _CeladonCityGramps3TM41NoRoomText::

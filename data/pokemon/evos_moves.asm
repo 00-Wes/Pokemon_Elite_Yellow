@@ -346,9 +346,10 @@ ExeggutorEvosMoves:
 	db 25, REFLECT
 	db 28, STOMP
 	db 32, STUN_SPORE
-	db 40, BARRAGE
-	db 45, PSYCHIC_M
+	db 38, PSYCHIC_M
+	db 42, SOLARBEAM
 	db 48, SLEEP_POWDER
+	db 55, DREAM_EATER
 	db 0
 
 LickitungEvosMoves:
@@ -374,10 +375,11 @@ ExeggcuteEvosMoves:
 	db 19, CONFUSION
 	db 20, MEGA_DRAIN
 	db 25, REFLECT
-	db 32, STUN_SPORE
-	db 40, BARRAGE
-	db 45, PSYCHIC_M
-	db 48, SLEEP_POWDER
+	db 30, STUN_SPORE
+	db 35, EGG_BOMB
+	db 38, PSYCHIC_M
+	db 43, SLEEP_POWDER
+	db 49, DREAM_EATER
 	db 0
 
 GrimerEvosMoves:
@@ -404,8 +406,7 @@ GengarEvosMoves:
 	db 15, POISON_GAS
 	db 24, PSYWAVE
 	db 29, SMOG
-	db 33, NIGHT_SHADE
-	db 38, SLUDGE
+	db 36, NIGHT_SHADE
 	db 45, HYPNOSIS
 	db 49, DREAM_EATER
 	db 0
@@ -504,6 +505,7 @@ MewEvosMoves:
 	db 25, PSYBEAM
 	db 30, METRONOME
 	db 40, PSYCHIC_M
+	db 50, RECOVER
 	db 0
 
 GyaradosEvosMoves:
@@ -563,8 +565,7 @@ GastlyEvosMoves:
 	db 15, POISON_GAS
 	db 24, PSYWAVE
 	db 26, SMOG
-	db 29, NIGHT_SHADE
-	db 32, SLUDGE
+	db 32, NIGHT_SHADE
 	db 40, HYPNOSIS
 	db 43, DREAM_EATER
 	db 0
@@ -886,7 +887,6 @@ DrowzeeEvosMoves:
 	db 37, MEDITATE
 	db 40, HYPNOSIS
 	db 45, DREAM_EATER
-	db 50, NIGHT_SHADE
 	db 0
 
 GolemEvosMoves:
@@ -1256,8 +1256,8 @@ VulpixEvosMoves:
 	db 16, CONFUSE_RAY
 	db 25, REFLECT
 	db 32, FLAMETHROWER
-	db 37, NIGHT_SHADE
-	db 42, FIRE_SPIN
+	db 37, FIRE_SPIN
+	db 42, FIRE_BLAST
 	db 0
 
 NinetalesEvosMoves:
@@ -1269,8 +1269,8 @@ NinetalesEvosMoves:
 	db 16, CONFUSE_RAY
 	db 25, REFLECT
 	db 32, FLAMETHROWER
-	db 37, NIGHT_SHADE
-	db 42, FIRE_SPIN
+	db 37, FIRE_SPIN
+	db 42, FIRE_BLAST
 	db 0
 
 PikachuEvosMoves:
@@ -1860,7 +1860,6 @@ HypnoEvosMoves:
 	db 37, MEDITATE
 	db 40, HYPNOSIS
 	db 45, DREAM_EATER
-	db 50, NIGHT_SHADE
 	db 0
 
 GolbatEvosMoves:
@@ -1886,7 +1885,6 @@ MewtwoEvosMoves:
 	db 70, RECOVER
 	db 75, MIST
 	db 81, AMNESIA
-	db 86, NIGHT_SHADE
 	db 0
 
 SnorlaxEvosMoves:
@@ -2058,8 +2056,7 @@ HaunterEvosMoves:
 	db 15, POISON_GAS
 	db 24, PSYWAVE
 	db 29, SMOG
-	db 33, NIGHT_SHADE
-	db 38, SLUDGE
+	db 36, NIGHT_SHADE
 	db 45, HYPNOSIS
 	db 49, DREAM_EATER
 	db 0

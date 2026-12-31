@@ -47,21 +47,21 @@ PewterGymBrockPostBattle:
 	and a
 	jr nz, BrockRematchPostBattle
 ; fallthrough
-PewterGymScriptReceiveTM34:
+PewterGymScriptReceiveTM37:
 	ld a, TEXT_PEWTERGYM_BROCK_WAIT_TAKE_THIS
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
 	SetEvent EVENT_BEAT_BROCK
-	lb bc, TM_BIDE, 1
+	lb bc, TM_ROCK_THROW, 1
 	call GiveItem
 	jr nc, .BagFull
-	ld a, TEXT_PEWTERGYM_RECEIVED_TM34
+	ld a, TEXT_PEWTERGYM_RECEIVED_TM37
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
-	SetEvent EVENT_GOT_TM34
+	SetEvent EVENT_GOT_TM37
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_PEWTERGYM_TM34_NO_ROOM
+	ld a, TEXT_PEWTERGYM_TM37_NO_ROOM
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
 .gymVictory
@@ -70,9 +70,6 @@ PewterGymScriptReceiveTM34:
 	ld hl, wBeatGymFlags
 	set BIT_BOULDERBADGE, [hl]
 
-	ld a, HS_GYM_GUY
-	ld [wMissableObjectIndex], a
-	predef HideObject
 	ld a, HS_ROUTE_22_RIVAL_1
 	ld [wMissableObjectIndex], a
 	predef HideObject
@@ -96,8 +93,8 @@ PewterGym_TextPointers:
 	dw_const PewterGymCooltrainerMText,      TEXT_PEWTERGYM_COOLTRAINER_M
 	dw_const PewterGymGuideText,             TEXT_PEWTERGYM_GYM_GUIDE
 	dw_const PewterGymBrockWaitTakeThisText, TEXT_PEWTERGYM_BROCK_WAIT_TAKE_THIS
-	dw_const PewterGymReceivedTM34Text,      TEXT_PEWTERGYM_RECEIVED_TM34
-	dw_const PewterGymTM34NoRoomText,        TEXT_PEWTERGYM_TM34_NO_ROOM
+	dw_const PewterGymReceivedTM37Text,      TEXT_PEWTERGYM_RECEIVED_TM37
+	dw_const PewterGymTM37NoRoomText,        TEXT_PEWTERGYM_TM37_NO_ROOM
 	dw_const PewterGymRematchPostBattleText, TEXT_PEWTERGYM_REMATCH_POST_BATTLE
 
 PewterGymTrainerHeaders:
@@ -110,9 +107,9 @@ PewterGymBrockText:
 	text_asm
 	CheckEvent EVENT_BEAT_BROCK
 	jr z, .beforeBeat
-	CheckEventReuseA EVENT_GOT_TM34
+	CheckEventReuseA EVENT_GOT_TM37
 	jr nz, .afterBeat
-	call z, PewterGymScriptReceiveTM34
+	call z, PewterGymScriptReceiveTM37
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
@@ -197,14 +194,14 @@ PewterGymBrockWaitTakeThisText:
 	text_far _PewterGymBrockWaitTakeThisText
 	text_end
 
-PewterGymReceivedTM34Text:
-	text_far _PewterGymReceivedTM34Text
+PewterGymReceivedTM37Text:
+	text_far _PewterGymReceivedTM37Text
 	sound_get_item_1
-	text_far _TM34ExplanationText
+	text_far _TM37ExplanationText
 	text_end
 
-PewterGymTM34NoRoomText:
-	text_far _PewterGymTM34NoRoomText
+PewterGymTM37NoRoomText:
+	text_far _PewterGymTM37NoRoomText
 	text_end
 
 PewterGymBrockReceivedBoulderBadgeText:

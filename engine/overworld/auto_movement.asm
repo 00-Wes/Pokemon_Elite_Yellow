@@ -219,6 +219,8 @@ PewterMovementScript_Done:
 PewterGymGuyMovementScriptPointerTable::
 	dw PewterMovementScript_WalkToGym
 	dw PewterMovementScript_Done
+	dw PewterMovementScript_LeavePewter
+	dw PewterMovementScript_LeavePewterDone
 
 PewterMovementScript_WalkToGym:
 	ld a, BANK(Music_MuseumGuy)
@@ -230,6 +232,15 @@ PewterMovementScript_WalkToGym:
 	ld [wNPCMovementScriptSpriteOffset], a
 	xor a
 	ld [wSpritePlayerStateData2MovementByte1], a
+	ld a, [wXCoord]
+	cp 35
+	jr z, .automatic
+	cp 34
+	jr nz, .twoStepsDown
+	; Talked to from the left: only go two tiles down to get around Pikachu.
+	call PewterIsPikachuBelowPlayer
+	jr nc, .oneStepDown
+.twoStepsDown
 	ld hl, wSimulatedJoypadStatesEnd
 	ld de, RLEList_PewterGymPlayer
 	call DecodeRLEList
@@ -241,6 +252,7 @@ PewterMovementScript_WalkToGym:
 	ld hl, wNPCMovementDirections2
 	ld de, RLEList_PewterGymGuy
 	call DecodeRLEList
+.startWalking
 	ld hl, wd72e
 	res 7, [hl]
 	ld hl, wd730
@@ -249,22 +261,230 @@ PewterMovementScript_WalkToGym:
 	ld [wNPCMovementScriptFunctionNum], a
 	ret
 
+.oneStepDown
+	ld hl, wSimulatedJoypadStatesEnd
+	ld de, RLEList_PewterGymPlayerOneStepDown
+	call DecodeRLEList
+	dec a
+	ld [wSimulatedJoypadStatesIndex], a
+	ld hl, wNPCMovementDirections2
+	ld de, RLEList_PewterGymGuyOneStepDown
+	call DecodeRLEList
+	jr .startWalking
+
+.automatic
+	ld de, RLEList_PewterGymPlayerFrom17
+	ld a, [wYCoord]
+	cp 17
+	jr z, .decodePlayer
+	ld de, RLEList_PewterGymPlayerFrom18
+	cp 18
+	jr z, .decodePlayer
+	ld de, RLEList_PewterGymPlayerFrom19
+.decodePlayer
+	ld hl, wSimulatedJoypadStatesEnd
+	call DecodeRLEList
+	dec a
+	ld [wSimulatedJoypadStatesIndex], a
+	ld de, RLEList_PewterGymGuyFrom17
+	ld a, [wYCoord]
+	cp 17
+	jr z, .decodeYoungster
+	ld de, RLEList_PewterGymGuyFrom18
+	cp 18
+	jr z, .decodeYoungster
+	ld de, RLEList_PewterGymGuyFrom19
+.decodeYoungster
+	ld hl, wNPCMovementDirections2
+	call DecodeRLEList
+	jr .startWalking
+
+RLEList_PewterGymPlayerFrom17:
+	db NO_INPUT, 1
+	db D_RIGHT, 1
+	db D_DOWN, 5
+	db D_LEFT, 9
+	db D_UP, 5
+	db D_LEFT, 14
+	db D_DOWN, 2
+	db D_LEFT, 2
+	db D_UP, 1
+	db -1
+
+RLEList_PewterGymPlayerFrom18:
+	db NO_INPUT, 1
+	db D_RIGHT, 1
+	db D_DOWN, 5
+	db D_LEFT, 9
+	db D_UP, 5
+	db D_LEFT, 14
+	db D_DOWN, 1
+	db D_LEFT, 2
+	db D_UP, 1
+	db -1
+
+RLEList_PewterGymPlayerFrom19:
+	db NO_INPUT, 1
+	db D_RIGHT, 1
+	db D_DOWN, 5
+	db D_LEFT, 9
+	db D_UP, 5
+	db D_LEFT, 16
+	db D_UP, 1
+	db -1
+
+RLEList_PewterGymGuyFrom17:
+	db NPC_MOVEMENT_LEFT, 2
+	db NPC_MOVEMENT_DOWN, 2
+	db NPC_MOVEMENT_LEFT, 14
+	db NPC_MOVEMENT_UP, 5
+	db NPC_MOVEMENT_LEFT, 9
+	db NPC_MOVEMENT_DOWN, 5
+	db NPC_MOVEMENT_RIGHT, 2
+	db -1
+
+RLEList_PewterGymPlayerOneStepDown:
+	db NO_INPUT, 1
+	db D_RIGHT, 1
+	db D_DOWN, 5
+	db D_LEFT, 9
+	db D_UP, 5
+	db D_LEFT, 13
+	db D_DOWN, 1
+	db D_LEFT, 3
+	db D_DOWN, 1
+	db D_RIGHT, 1
+	db -1
+
+RLEList_PewterGymGuyOneStepDown:
+	db NPC_MOVEMENT_DOWN, 1
+	db NPC_MOVEMENT_LEFT, 3
+	db NPC_MOVEMENT_DOWN, 1
+	db NPC_MOVEMENT_LEFT, 13
+	db NPC_MOVEMENT_UP, 5
+	db NPC_MOVEMENT_LEFT, 9
+	db NPC_MOVEMENT_DOWN, 5
+	db NPC_MOVEMENT_RIGHT, 2
+	db -1
+
+RLEList_PewterGymGuyFrom18:
+	db NPC_MOVEMENT_LEFT, 2
+	db NPC_MOVEMENT_DOWN, 1
+	db NPC_MOVEMENT_LEFT, 14
+	db NPC_MOVEMENT_UP, 5
+	db NPC_MOVEMENT_LEFT, 9
+	db NPC_MOVEMENT_DOWN, 5
+	db NPC_MOVEMENT_RIGHT, 2
+	db -1
+
+RLEList_PewterGymGuyFrom19:
+	db NPC_MOVEMENT_LEFT, 16
+	db NPC_MOVEMENT_UP, 5
+	db NPC_MOVEMENT_LEFT, 9
+	db NPC_MOVEMENT_DOWN, 5
+	db NPC_MOVEMENT_RIGHT, 2
+	db -1
+
 RLEList_PewterGymPlayer:
 	db NO_INPUT, 1
-	db D_RIGHT, 2
+	db D_RIGHT, 1
 	db D_DOWN, 5
-	db D_LEFT, 11
+	db D_LEFT, 9
 	db D_UP, 5
-	db D_LEFT, 15
+	db D_LEFT, 16
 	db -1 ; end
 
 RLEList_PewterGymGuy:
 	db NPC_MOVEMENT_DOWN, 2
-	db NPC_MOVEMENT_LEFT, 15
+	db NPC_MOVEMENT_LEFT, 16
 	db NPC_MOVEMENT_UP, 5
-	db NPC_MOVEMENT_LEFT, 11
+	db NPC_MOVEMENT_LEFT, 9
 	db NPC_MOVEMENT_DOWN, 5
-	db NPC_MOVEMENT_RIGHT, 3
+	db NPC_MOVEMENT_RIGHT, 2
 	db -1 ; end
+
+PewterMovementScript_LeavePewter:
+	ld a, [wSpriteIndex]
+	swap a
+	ld [wNPCMovementScriptSpriteOffset], a
+	xor a
+	ld [wNPCMovementDirections2Index], a
+	ld [wSimulatedJoypadStatesEnd], a
+	inc a
+	ld [wSimulatedJoypadStatesIndex], a
+	ld de, RLEList_PewterGymGuyLeave
+	ld a, [wXCoord]
+	cp 34
+	jr nz, .decodeRoute
+	; The player is in the way on his left, so walk around underneath.
+	ld de, RLEList_PewterGymGuyLeaveOneDown
+	call PewterIsPikachuBelowPlayer
+	jr nc, .decodeRoute
+	ld de, RLEList_PewterGymGuyLeaveTwoDown
+.decodeRoute
+	ld hl, wNPCMovementDirections2
+	call DecodeRLEList
+	ld hl, wd72e
+	res 7, [hl]
+	ld hl, wd730
+	set 7, [hl]
+	ld a, 3
+	ld [wNPCMovementScriptFunctionNum], a
+	ret
+
+PewterMovementScript_LeavePewterDone:
+	ld a, [wNPCMovementDirections2Index]
+	cp 15
+	jr nc, .done
+	ld a, [wNPCMovementScriptSpriteOffset]
+	add SPRITESTATEDATA1_XPIXELS
+	ld l, a
+	ld h, HIGH(wSpriteStateData1)
+	ld a, [hl]
+	cp $f0
+	jr z, .done
+	ld a, 1
+	ld [wSimulatedJoypadStatesIndex], a
+	ret
+.done
+	ld a, HS_GYM_GUY
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	xor a
+	ld [wJoyIgnore], a
+	jp EndNPCMovementScript
+
+RLEList_PewterGymGuyLeaveTwoDown:
+	db NPC_MOVEMENT_DOWN, 1
+	; fallthrough
+RLEList_PewterGymGuyLeaveOneDown:
+	db NPC_MOVEMENT_DOWN, 1
+	; fallthrough
+RLEList_PewterGymGuyLeave:
+	db NPC_MOVEMENT_LEFT, 15
+	db -1 ; end
+
+; Sets carry if Pikachu is visible on the tile below the player.
+PewterIsPikachuBelowPlayer:
+	ld a, [wSpritePikachuStateData1ImageIndex]
+	inc a
+	jr z, .no
+	ld a, [wYCoord]
+	add 5
+	ld b, a
+	ld a, [wSpritePikachuStateData2MapY]
+	cp b
+	jr nz, .no
+	ld a, [wXCoord]
+	add 4
+	ld b, a
+	ld a, [wSpritePikachuStateData2MapX]
+	cp b
+	jr nz, .no
+	scf
+	ret
+.no
+	and a
+	ret
 
 INCLUDE "engine/events/pewter_guys.asm"

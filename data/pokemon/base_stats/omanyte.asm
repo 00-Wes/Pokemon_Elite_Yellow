@@ -16,8 +16,8 @@
 	; tm/hm learnset
 	tmhm TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  BUBBLEBEAM,   \
 	     WATER_GUN,    ICE_BEAM,     BLIZZARD,     RAGE,         MIMIC,        \
-	     DOUBLE_TEAM,  REFLECT,      BIDE,         REST,         SUBSTITUTE,   \
-	     SURF,   ROCK_SLIDE
+	     DOUBLE_TEAM,  REFLECT,      BIDE,         ROCK_THROW,   REST,         \
+	     ROCK_SLIDE,   SUBSTITUTE,   SURF
 	; end
 
 	db 0 ; padding
