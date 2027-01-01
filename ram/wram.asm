@@ -623,7 +623,8 @@ wTotalPayDayMoney:: ds 3
 wSafariEscapeFactor:: db
 wSafariBaitFactor:: db
 
-	ds 1
+; nonzero if the damage in wDamage was last applied to a Substitute
+wDamageHitSubstitute:: db
 
 wTransformedEnemyMonOriginalDVs:: dw
 

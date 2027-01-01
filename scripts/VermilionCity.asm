@@ -42,9 +42,13 @@ VermilionCity_Script:
 	ret
 
 VermilionCityLeftSSAnneCallbackScript:
-	CheckEventHL EVENT_SS_ANNE_LEFT
+	CheckEvent EVENT_SS_ANNE_LEFT
 	ret z
-	CheckEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+	; the sailor is part of the crew, so he leaves with the ship
+	ld a, HS_VERMILION_CITY_SAILOR
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	CheckEventHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
 	SetEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
 	ret nz
 	ld a, SCRIPT_VERMILIONCITY_PLAYER_EXIT_SHIP
@@ -67,20 +71,19 @@ VermilionCityDefaultScript:
 	ld hl, SSAnneTicketCheckCoords
 	call ArePlayerCoordsInArray
 	jr nc, .return
+	CheckEvent EVENT_SS_ANNE_LEFT
+	ret nz
 	xor a
 	ldh [hJoyHeld], a
 	ld [wSavedCoordIndex], a ; unnecessary
 	ld a, TEXT_VERMILIONCITY_SAILOR1
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
-	CheckEvent EVENT_SS_ANNE_LEFT
-	jr nz, .ship_departed
 	ld b, S_S_TICKET
 	predef GetQuantityOfItemInBag
 	ld a, b
 	and a
 	ret nz
-.ship_departed
 	ld a, D_UP | B_BUTTON
 	ld [wSimulatedJoypadStatesEnd], a
 	ld a, $1

@@ -25,12 +25,35 @@ VBlank::
 	ldh [rWY], a
 .ok
 
+	ldh a, [hSSAnneWaterTarget]
+	bit 7, a
+	jr z, .normalWater
+	ldh a, [hRedrawRowOrColumnMode]
+	ld b, a
+	ldh a, [hVBlankCopySize]
+	or b
+	jr z, .updateSceneWater
+	call RedrawRowOrColumn
+	call VBlankCopy
+	; Defer tile animation until VBlank has room.
+	ldh a, [hTileAnimations]
+	and a
+	jr z, .normalWater
+	ldh a, [hMovingBGTilesCounter1]
+	cp 19
+	jr nc, .normalWater
+.updateSceneWater
+	call UpdateMovingBgTiles
+	farcall VermilionDock_UpdateWaterTile
+.normalWater
 	call AutoBgMapTransfer
 	call VBlankCopyBgMap
 	call RedrawRowOrColumn
 	call VBlankCopy
 	call VBlankCopyDouble
-	call UpdateMovingBgTiles
+	ldh a, [hSSAnneWaterTarget]
+	bit 7, a
+	call z, UpdateMovingBgTiles
 	call hDMARoutine
 ;	ld a, BANK(PrepareOAMData)
 ;	ldh [hLoadedROMBank], a
@@ -95,6 +118,11 @@ DEF NOT_VBLANKED EQU 1
 	push bc
 	push de
 	push hl
+	ld a, [wCurMap]
+	cp VERMILION_DOCK
+	jr nz, .notDock
+	farcall VermilionDock_AnimateDockedShipWater
+.notDock
 	farcall PrepareOAMData
 	pop hl
 	pop de

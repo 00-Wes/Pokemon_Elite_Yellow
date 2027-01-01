@@ -8,7 +8,7 @@ MapHSPointers:
 	dw PewterCityHS
 	dw CeruleanCityHS
 	dw NoHS
-	dw NoHS
+	dw VermilionCityHS
 	dw NoHS
 	dw FuchsiaCityHS
 	dw NoHS
@@ -498,7 +498,9 @@ SilphCo7FHS:
 	db SILPH_CO_7F, SILPHCO7F_RIVAL,           SHOW
 	db SILPH_CO_7F, SILPHCO7F_CALCIUM,         SHOW
 	db SILPH_CO_7F, SILPHCO7F_TM_SWORDS_DANCE, SHOW
-	db SILPH_CO_7F, SILPHCO7F_UNUSED,          SHOW
+; Uses a formerly unused slot (the list is full), so existing saves don't shift.
+VermilionCityHS:
+	db VERMILION_CITY, VERMILIONCITY_SAILOR2, SHOW
 SilphCo8FHS:
 	db SILPH_CO_8F, SILPHCO8F_ROCKET1,   SHOW
 	db SILPH_CO_8F, SILPHCO8F_SCIENTIST, SHOW

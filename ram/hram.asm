@@ -381,7 +381,10 @@ hSavedMapTextPtr:: dw
 	ds 1
 ENDU
 
-	ds 4
+hSSAnneWaterTarget:: db
+hSSAnneWaterApplied:: db
+hSSAnneWaterCycle:: db
+	ds 1
 
 hWhoseTurn:: db ; 0 on player's turn, 1 on enemy's turn
 

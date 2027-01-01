@@ -3,13 +3,17 @@ _VermilionDockUnusedText::
 	done
 
 _VermilionDockTruckText::
-	text "Sounds like"
-	line "something is"
-	cont "under here,"
+	text "It looks like"
+	line "a #MON"
+	cont "had been sleeping"
+	cont "under this truck!"
 
-	para "I should take a"
-	line "look."
+	para "You found a"
+	line "single, fine"
+	cont "pink hair!"
 
-	para "Oh, it's just a"
-	line "DITTO."
+	para "Seeing it fills"
+	line "you with a"
+	cont "sense of an"
+	cont "ancient power."
 	done

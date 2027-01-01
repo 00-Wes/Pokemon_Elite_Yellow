@@ -154,6 +154,7 @@ INCLUDE "text/BikeShop.asm"
 INCLUDE "text/CeruleanMart.asm"
 INCLUDE "text/CeruleanBadgeHouse.asm"
 INCLUDE "text/FuchsiaPokecenter.asm"
+INCLUDE "text/VermilionDock.asm"
 
 
 SECTION "Text 6", ROMX
@@ -176,7 +177,6 @@ INCLUDE "text/PokemonFanClub.asm"
 INCLUDE "text/VermilionMart.asm"
 INCLUDE "text/VermilionGym.asm"
 INCLUDE "text/VermilionPidgeyHouse.asm"
-INCLUDE "text/VermilionDock.asm"
 
 
 INCLUDE "data/text/text_6.asm"

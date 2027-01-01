@@ -173,6 +173,14 @@ INCLUDE "data/maps/headers/VermilionDock.asm"
 INCLUDE "scripts/VermilionDock.asm"
 INCLUDE "data/maps/objects/VermilionDock.asm"
 VermilionDock_Blocks: INCBIN "maps/VermilionDock.blk"
+; the same dock after the S.S. Anne has departed
+VermilionDockEmpty_Blocks:
+	db $0e, $0c, $0c, $0c, $0c, $0c, $16, $15, $0c, $0c, $03, $0c, $0c, $0e
+	db $13, $01, $01, $01, $01, $01, $0d, $02, $01, $01, $01, $01, $01, $0c
+	db $11, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0c
+	db $11, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0c
+	db $11, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0c
+	db $10, $12, $12, $12, $12, $12, $12, $12, $12, $12, $12, $12, $12, $0e
 
 INCLUDE "data/maps/headers/CeladonMansionRoofHouse.asm"
 INCLUDE "scripts/CeladonMansionRoofHouse.asm"
@@ -1259,3 +1267,7 @@ INCLUDE "scripts/BillsHouse_2.asm"
 INCLUDE "scripts/ViridianForest_2.asm"
 INCLUDE "scripts/SSAnne2FRooms_2.asm"
 INCLUDE "scripts/SilphCo11F_2.asm"
+
+SECTION "SS Anne Water Edges", ROMX
+
+INCLUDE "scripts/VermilionDockWater.asm"
